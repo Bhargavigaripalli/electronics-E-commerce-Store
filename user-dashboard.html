@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>User Dashboard — Stackly Electronics</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <style>
+    /* User Dashboard Specific Premium styling */
+    .user-profile-summary-card {
+      background: var(--glass-bg);
+      border: var(--border-glass);
+      border-radius: var(--radius-xl);
+      padding: var(--card-padding);
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
+    }
+
+    .user-profile-avatar-big {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--grad-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-glow-blue);
+      border: 3px solid rgba(255,255,255,0.1);
+    }
+
+    .user-profile-details h2 {
+      font-size: var(--text-2xl);
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .user-profile-details p {
+      font-size: var(--text-sm);
+      color: var(--white-50);
+    }
+
+    .rec-products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+      margin-top: 1rem;
+    }
+
+    .rec-product-card {
+      background: rgba(255,255,255,0.02);
+      border: var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 0.75rem;
+      text-align: center;
+      transition: all var(--transition-base);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .rec-product-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(30,144,255,0.25);
+      background: rgba(30,144,255,0.04);
+    }
+
+    .rec-product-img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 0.5rem;
+      background: var(--navy-800);
+    }
+
+    .rec-product-title {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--white-80);
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+      height: 2.4em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .rec-product-price {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--cyan-400);
+    }
+
+    @media (max-width: 1024px) {
+      .rec-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .user-profile-summary-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .rec-products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar" role="complementary" aria-label="Sidebar navigation">
+      <a href="index.html" class="sidebar-logo">
+        <div class="sidebar-logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="sidebar-logo-text">STACK<span>LY</span></div>
+      </a>
+
+      <nav class="sidebar-menu">
+        <a href="user-dashboard.html" class="sidebar-menu-item active">
+          <span class="sidebar-menu-item-icon">🏠</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="404.html" class="sidebar-menu-item">
+          <span class="sidebar-menu-item-icon">🛍️</span>
+          <span>My Orders</span>
+        </a>
+        <a href="404.html" class="sidebar-menu-item">
+          <span class="sidebar-menu-item-icon">❤️</span>
+          <span>Wishlist</span>
+        </a>
+        <a href="404.html" class="sidebar-menu-item">
+          <span class="sidebar-menu-item-icon">🛒</span>
+          <span>Cart</span>
+        </a>
+        <a href="404.html" class="sidebar-menu-item">
+          <span class="sidebar-menu-item-icon">🏷️</span>
+          <span>Coupons</span>
+        </a>
+        <a href="404.html" class="sidebar-menu-item">
+          <span class="sidebar-menu-item-icon">👤</span>
+          <span>Profile</span>
+        </a>
+        <a href="404.html" class="sidebar-menu-item">
+          <span class="sidebar-menu-item-icon">⚙️</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-menu-item" style="color:var(--orange-400)">
+          <span class="sidebar-menu-item-icon">🚪</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Container -->
+    <main class="dashboard-main" role="main">
+      
+      <!-- Top header -->
+      <header class="dashboard-header">
+        <div class="dashboard-title-wrap">
+          <h1>Customer Hub</h1>
+          <p>Explore your order stats, points balance, and hardware recommendations.</p>
+        </div>
+
+        <div class="dashboard-actions-wrap">
+          <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle Sidebar Menu">☰</button>
+          
+          <button class="notif-btn" aria-label="Notifications" onclick="location.href='404.html'">
+            🔔
+            <span class="notif-badge-dot"></span>
+          </button>
+          
+          <div class="dashboard-user-profile" onclick="location.href='404.html'" style="cursor:pointer">
+            <div class="dashboard-user-avatar">BG</div>
+            <span class="dashboard-user-name">Bhargavi</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Profile Summary Card -->
+      <section class="user-profile-summary-card" aria-label="User Profile Summary">
+        <div class="user-profile-avatar-big">BG</div>
+        <div class="user-profile-details">
+          <h2>Hello, Bhargavi Garipalli</h2>
+          <p>Member since: July 2026 | Loyal Elite Customer</p>
+        </div>
+      </section>
+
+      <!-- Tracking Active Order Widget -->
+      <section class="user-order-tracking" aria-label="Active Order Tracking">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem">
+          <div>
+            <span style="font-size:var(--text-xs);color:var(--cyan-400);font-weight:700;text-transform:uppercase;letter-spacing:0.05em">Active Shipment</span>
+            <h3 style="font-size:var(--text-lg);font-weight:800;margin-top:0.15rem">Order #STK-9239 — AuraSound Headphones</h3>
+          </div>
+          <button class="btn btn-outline btn-sm magnetic" onclick="location.href='404.html'">Full History</button>
+        </div>
+
+        <div class="tracking-steps">
+          <div class="tracking-step completed">
+            <div class="tracking-step-dot">✓</div>
+            <span class="tracking-step-label">Placed</span>
+          </div>
+          <div class="tracking-step completed">
+            <div class="tracking-step-dot">✓</div>
+            <span class="tracking-step-label">Packed</span>
+          </div>
+          <div class="tracking-step active">
+            <div class="tracking-step-dot">🚚</div>
+            <span class="tracking-step-label">In Transit</span>
+          </div>
+          <div class="tracking-step">
+            <div class="tracking-step-dot">🏠</div>
+            <span class="tracking-step-label">Delivery</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reward points row -->
+      <section style="margin-bottom:var(--space-8)" aria-label="Reward Summary">
+        <div class="reward-card-dashboard">
+          <div>
+            <span class="kpi-title" style="color:var(--orange-400)">Balance reward points</span>
+            <h2 style="font-size:var(--text-3xl);font-weight:900" data-counter data-target="2450">2,450 pts</h2>
+            <p style="font-size:var(--text-xs);color:var(--white-50);margin-top:0.25rem">Convertible to ₹245 store credit in your cart</p>
+          </div>
+          <button class="btn btn-orange btn-sm magnetic" onclick="location.href='404.html'">Redeem Points ⚡</button>
+        </div>
+      </section>
+
+      <!-- KPI Grid Row -->
+      <section class="kpi-row" aria-label="User Shopping Statistics">
+        <div class="kpi-card">
+          <div class="kpi-info-wrap">
+            <span class="kpi-title">Completed Orders</span>
+            <span class="kpi-value" data-counter data-target="14">14</span>
+            <span class="kpi-change up">No active returns</span>
+          </div>
+          <div class="kpi-icon blue">🛍️</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-info-wrap">
+            <span class="kpi-title">Saved in Wishlist</span>
+            <span class="kpi-value" data-counter data-target="8">8</span>
+            <span class="kpi-change up">3 items on discount</span>
+          </div>
+          <div class="kpi-icon purple">❤️</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-info-wrap">
+            <span class="kpi-title">Total Purchases</span>
+            <span class="kpi-value" data-counter data-prefix="₹" data-target="134250" data-duration="1500">₹134,250</span>
+            <span class="kpi-change up">Saved ₹12,400 total</span>
+          </div>
+          <div class="kpi-icon cyan">📊</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-info-wrap">
+            <span class="kpi-title">Claimed Coupons</span>
+            <span class="kpi-value" data-counter data-target="3">3</span>
+            <span class="kpi-change up">1 expires in 2 days</span>
+          </div>
+          <div class="kpi-icon orange">🏷️</div>
+        </div>
+      </section>
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+        <!-- Recent Purchases Card -->
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <span class="dashboard-card-title">Recent Purchases</span>
+            <button class="btn btn-secondary btn-sm" onclick="location.href='404.html'">All Invoices</button>
+          </div>
+          <div class="table-responsive">
+            <table class="dashboard-table" aria-label="Purchased Items Table">
+              <thead>
+                <tr>
+                  <th scope="col">Order ID</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Product Name</th>
+                  <th scope="col">Price Paid</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#STK-8210</td>
+                  <td>Jun 28, 2026</td>
+                  <td>AuraSound Headphones</td>
+                  <td>₹24,999</td>
+                  <td><button class="btn btn-secondary btn-sm" onclick="location.href='404.html'">Invoice 📄</button></td>
+                </tr>
+                <tr>
+                  <td>#STK-7945</td>
+                  <td>May 14, 2026</td>
+                  <td>ProWatch Ultra Smart</td>
+                  <td>₹49,999</td>
+                  <td><button class="btn btn-secondary btn-sm" onclick="location.href='404.html'">Invoice 📄</button></td>
+                </tr>
+                <tr>
+                  <td>#STK-7650</td>
+                  <td>Apr 02, 2026</td>
+                  <td>X20 Ultra Smartphone</td>
+                  <td>₹74,999</td>
+                  <td><button class="btn btn-secondary btn-sm" onclick="location.href='404.html'">Invoice 📄</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recommended / Deals Panel -->
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <span class="dashboard-card-title">Recommended for You</span>
+          </div>
+          <div class="rec-products-grid">
+            <a href="404.html" class="rec-product-card">
+              <img src="images/product-laptop.webp" class="rec-product-img" alt="Laptop recom" />
+              <div class="rec-product-title">UltraBook Pro X1</div>
+              <div class="rec-product-price">₹89,999</div>
+            </a>
+            <a href="404.html" class="rec-product-card">
+              <img src="images/product-smartphone.webp" class="rec-product-img" alt="Phone recom" />
+              <div class="rec-product-title">X20 Ultra 5G</div>
+              <div class="rec-product-price">₹74,999</div>
+            </a>
+            <a href="404.html" class="rec-product-card">
+              <img src="images/product-smartwatch.webp" class="rec-product-img" alt="watch recom" />
+              <div class="rec-product-title">ProWatch Ultra</div>
+              <div class="rec-product-price">₹49,999</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    // Sidebar toggle for mobile
+    const toggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('dashboardSidebar');
+    if (toggle && sidebar) {
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.toggle('mobile-open');
+        const overlay = document.querySelector('.dash-mobile-overlay') || createOverlay();
+        overlay.classList.toggle('open');
+      });
+    }
+
+    function createOverlay() {
+      const o = document.createElement('div');
+      o.className = 'dash-mobile-overlay';
+      document.body.appendChild(o);
+      o.addEventListener('click', () => {
+        sidebar.classList.remove('mobile-open');
+        o.classList.remove('open');
+      });
+      return o;
+    }
+  </script>
+</body>
+</html>

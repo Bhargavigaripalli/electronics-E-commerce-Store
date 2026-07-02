@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Dashboard — Stackly Electronics</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <style>
+    /* Premium Widgets styling */
+    .dashboard-panel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
+    }
+    
+    .chart-container-placeholder {
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.02);
+      border: 1px dashed rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .chart-glowing-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 120px;
+      position: relative;
+    }
+    
+    .chart-bar {
+      width: 16px;
+      background: var(--grad-primary);
+      border-radius: var(--radius-full);
+      height: 20px;
+      transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-glow-blue);
+    }
+
+    .calendar-placeholder {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .calendar-day-header {
+      font-size: 0.65rem;
+      color: var(--white-40);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .calendar-day-num {
+      padding: 0.5rem 0.25rem;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-xs);
+      color: var(--white-70);
+      background: var(--white-05);
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .calendar-day-num:hover {
+      background: rgba(30,144,255,0.1);
+      border-color: rgba(30,144,255,0.3);
+    }
+
+    .calendar-day-num.active {
+      background: var(--grad-primary);
+      color: var(--white);
+      border: none;
+      font-weight: 700;
+      box-shadow: var(--shadow-glow-blue);
+    }
+    
+    @media (max-width: 1024px) {
+      .dashboard-panel-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar" role="complementary" aria-label="Sidebar navigation">
+      <a href="index.html" class="sidebar-logo">
+        <div class="sidebar-logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="sidebar-logo-text">STACK<span>LY</span></div>
+      </a>
+
+      <nav class="sidebar-menu">
+        <a href="admin-dashboard.html" class="sidebar-menu-item active">
+          <span class="sidebar-menu-item-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="404.html" class="sidebar-menu-item">
+          <span class="sidebar-menu-item-icon">📦</span>
+          <span>Products</span>
+        </a>
+        <a href="404.html" class="sidebar-menu-item">
+          <span class="sidebar-menu-item-icon">🛒</span>
+          <span>Orders</span>
+        </a>
+        <a href="404.html" class="sidebar-menu-item">
+          <span class="sidebar-menu-item-icon">👥</span>
+          <span>Customers</span>
+        </a>
+        <a href="404.html" class="sidebar-menu-item">
+          <span class="sidebar-menu-item-icon">🏷️</span>
+          <span>Categories</span>
+        </a>
+        <a href="404.html" class="sidebar-menu-item">
+          <span class="sidebar-menu-item-icon">📈</span>
+          <span>Analytics</span>
+        </a>
+        <a href="404.html" class="sidebar-menu-item">
+          <span class="sidebar-menu-item-icon">📋</span>
+          <span>Inventory</span>
+        </a>
+        <a href="404.html" class="sidebar-menu-item">
+          <span class="sidebar-menu-item-icon">⚙️</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-menu-item" style="color:var(--orange-400)">
+          <span class="sidebar-menu-item-icon">🚪</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Container -->
+    <main class="dashboard-main" role="main">
+      
+      <!-- Top header -->
+      <header class="dashboard-header">
+        <div class="dashboard-title-wrap">
+          <h1>Admin Dashboard</h1>
+          <p>Welcome back, Administrator. Here's your real-time tech hub update.</p>
+        </div>
+
+        <div class="dashboard-actions-wrap">
+          <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle Sidebar Menu">☰</button>
+          
+          <button class="notif-btn" aria-label="Notifications" onclick="location.href='404.html'">
+            🔔
+            <span class="notif-badge-dot"></span>
+          </button>
+          
+          <div class="dashboard-user-profile" onclick="location.href='404.html'" style="cursor:pointer">
+            <div class="dashboard-user-avatar">AD</div>
+            <span class="dashboard-user-name">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- KPI Grid Row -->
+      <section class="kpi-row" aria-label="Key Performance Indicators">
+        <!-- Card 1 -->
+        <div class="kpi-card">
+          <div class="kpi-info-wrap">
+            <span class="kpi-title">Total Revenue</span>
+            <span class="kpi-value" data-counter data-prefix="₹" data-target="1845920" data-duration="2000">₹1,845,920</span>
+            <span class="kpi-change up">▲ +12.4% this month</span>
+          </div>
+          <div class="kpi-icon blue">💰</div>
+        </div>
+        <!-- Card 2 -->
+        <div class="kpi-card">
+          <div class="kpi-info-wrap">
+            <span class="kpi-title">Active Orders</span>
+            <span class="kpi-value" data-counter data-target="384" data-duration="1500">384</span>
+            <span class="kpi-change up">▲ +8.2% vs yesterday</span>
+          </div>
+          <div class="kpi-icon purple">📦</div>
+        </div>
+        <!-- Card 3 -->
+        <div class="kpi-card">
+          <div class="kpi-info-wrap">
+            <span class="kpi-title">New Registrations</span>
+            <span class="kpi-value" data-counter data-target="1204" data-duration="1800">1,204</span>
+            <span class="kpi-change down">▼ -2.1% this week</span>
+          </div>
+          <div class="kpi-icon cyan">👥</div>
+        </div>
+        <!-- Card 4 -->
+        <div class="kpi-card">
+          <div class="kpi-info-wrap">
+            <span class="kpi-title">Conversion Rate</span>
+            <span class="kpi-value" data-counter data-target="4.8" data-suffix="%" data-decimals="1" data-duration="1200">4.8%</span>
+            <span class="kpi-change up">▲ +0.5% this month</span>
+          </div>
+          <div class="kpi-icon orange">📈</div>
+        </div>
+      </section>
+
+      <!-- Content Panels Grid -->
+      <div class="dashboard-panel-grid">
+        <!-- Sales chart card -->
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <span class="dashboard-card-title">Revenue & Sales Trends</span>
+            <button class="btn btn-secondary btn-sm" onclick="location.href='404.html'">Filter</button>
+          </div>
+          <div class="chart-container-placeholder">
+            <div class="chart-glowing-bars" id="revenueChartPlaceholder">
+              <div class="chart-bar" style="height: 35px"></div>
+              <div class="chart-bar" style="height: 65px"></div>
+              <div class="chart-bar" style="height: 50px"></div>
+              <div class="chart-bar" style="height: 90px"></div>
+              <div class="chart-bar" style="height: 80px"></div>
+              <div class="chart-bar" style="height: 110px"></div>
+              <div class="chart-bar" style="height: 95px"></div>
+              <div class="chart-bar" style="height: 120px"></div>
+            </div>
+            <div style="position:absolute;bottom:10px;display:flex;justify-content:space-between;width:80%;font-size:0.65rem;color:var(--white-40)">
+              <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inventory Overview Widget -->
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <span class="dashboard-card-title">Inventory Overview</span>
+            <button class="btn btn-secondary btn-sm" onclick="location.href='404.html'">Manage</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:var(--text-xs);margin-bottom:4px">
+                <span>MacBook Pro M3 Stock</span>
+                <span style="color:var(--orange-400)">Low (8 left)</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 12%; background: var(--grad-accent)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:var(--text-xs);margin-bottom:4px">
+                <span>Sony WH-1000XM5 Stock</span>
+                <span style="color:#10B981">Good (124 left)</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 78%; background: var(--grad-secondary)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:var(--text-xs);margin-bottom:4px">
+                <span>Garmin Fenix 8 Wearables</span>
+                <span style="color:#F59E0B">Moderate (45 left)</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 45%; background: var(--grad-primary)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dash Info Row -->
+      <div class="dashboard-grid">
+        <!-- Recent Orders Card -->
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <span class="dashboard-card-title">Recent Transactions</span>
+            <button class="btn btn-secondary btn-sm" onclick="location.href='404.html'">All Orders</button>
+          </div>
+          <div class="table-responsive">
+            <table class="dashboard-table" aria-label="Recent Orders Table">
+              <thead>
+                <tr>
+                  <th scope="col">Order ID</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Product</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#STK-9241</td>
+                  <td>Rajesh Kumar</td>
+                  <td>MacBook Pro M3</td>
+                  <td>₹1,49,900</td>
+                  <td><span class="status-badge completed">● Completed</span></td>
+                </tr>
+                <tr>
+                  <td>#STK-9240</td>
+                  <td>Divya Singh</td>
+                  <td>Sony WH-1000XM5</td>
+                  <td>₹29,990</td>
+                  <td><span class="status-badge pending">● Pending</span></td>
+                </tr>
+                <tr>
+                  <td>#STK-9239</td>
+                  <td>Aman Gupta</td>
+                  <td>Garmin ProWatch</td>
+                  <td>₹42,900</td>
+                  <td><span class="status-badge processing">● Processing</span></td>
+                </tr>
+                <tr>
+                  <td>#STK-9238</td>
+                  <td>Sunita Roy</td>
+                  <td>Galaxy S25 Ultra</td>
+                  <td>₹1,24,999</td>
+                  <td><span class="status-badge cancelled">● Cancelled</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Activity Timeline / Calendar Panel -->
+        <div style="display:flex;flex-direction:column;gap:var(--space-6)">
+          <!-- Calendar -->
+          <div class="dashboard-card">
+            <div class="dashboard-card-header">
+              <span class="dashboard-card-title">Admin Calendar</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:var(--text-xs);color:var(--cyan-400);font-weight:700">
+              <span>July 2026</span>
+              <span>Today: July 02</span>
+            </div>
+            <div class="calendar-placeholder">
+              <span class="calendar-day-header">Su</span>
+              <span class="calendar-day-header">Mo</span>
+              <span class="calendar-day-header">Tu</span>
+              <span class="calendar-day-header">We</span>
+              <span class="calendar-day-header">Th</span>
+              <span class="calendar-day-header">Fr</span>
+              <span class="calendar-day-header">Sa</span>
+              
+              <span class="calendar-day-num" style="grid-column-start: 4">1</span>
+              <span class="calendar-day-num active">2</span>
+              <span class="calendar-day-num">3</span>
+              <span class="calendar-day-num">4</span>
+              <span class="calendar-day-num">5</span>
+              <span class="calendar-day-num">6</span>
+              <span class="calendar-day-num">7</span>
+              <span class="calendar-day-num">8</span>
+              <span class="calendar-day-num">9</span>
+              <span class="calendar-day-num">10</span>
+              <span class="calendar-day-num">11</span>
+              <span class="calendar-day-num">12</span>
+              <span class="calendar-day-num">13</span>
+              <span class="calendar-day-num">14</span>
+            </div>
+          </div>
+
+          <!-- Activity Timeline -->
+          <div class="dashboard-card">
+            <div class="dashboard-card-header">
+              <span class="dashboard-card-title">System Activity</span>
+            </div>
+            <div class="activity-timeline">
+              <div class="activity-item">
+                <div class="activity-icon-wrap">💵</div>
+                <div class="activity-body">
+                  <span class="activity-title">New payout released (₹1,49,900)</span>
+                  <span class="activity-time">10 minutes ago</span>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon-wrap" style="color:var(--orange-400)">⚡</div>
+                <div class="activity-body">
+                  <span class="activity-title">Low stock notification for MacBook</span>
+                  <span class="activity-time">2 hours ago</span>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon-wrap" style="color:var(--cyan-400)">🔧</div>
+                <div class="activity-body">
+                  <span class="activity-title">Database synchronization completed</span>
+                  <span class="activity-time">5 hours ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    // Sidebar toggle for mobile
+    const toggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('dashboardSidebar');
+    if (toggle && sidebar) {
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.toggle('mobile-open');
+        const overlay = document.querySelector('.dash-mobile-overlay') || createOverlay();
+        overlay.classList.toggle('open');
+      });
+    }
+
+    function createOverlay() {
+      const o = document.createElement('div');
+      o.className = 'dash-mobile-overlay';
+      document.body.appendChild(o);
+      o.addEventListener('click', () => {
+        sidebar.classList.remove('mobile-open');
+        o.classList.remove('open');
+      });
+      return o;
+    }
+  </script>
+</body>
+</html>

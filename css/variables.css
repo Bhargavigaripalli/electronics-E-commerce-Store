@@ -1,0 +1,146 @@
+/* =====================================================
+   STACKLY ELECTRONICS — CSS VARIABLES (DESIGN TOKENS)
+   ===================================================== */
+
+:root {
+  /* ── COLORS ── */
+  --navy-950: #030712;
+  --navy-900: #0A0E1A;
+  --navy-800: #0D1425;
+  --navy-700: #111827;
+  --navy-600: #1a2235;
+  --navy-500: #1e2a45;
+  --navy-400: #243054;
+
+  --blue-600: #1447E6;
+  --blue-500: #1E90FF;
+  --blue-400: #2563EB;
+  --blue-300: #3B82F6;
+  --blue-200: #60A5FA;
+  --blue-100: #93C5FD;
+
+  --purple-700: #6D28D9;
+  --purple-600: #7C3AED;
+  --purple-500: #8B5CF6;
+  --purple-400: #A78BFA;
+  --purple-300: #C4B5FD;
+
+  --cyan-600: #0891B2;
+  --cyan-500: #06B6D4;
+  --cyan-400: #22D3EE;
+  --cyan-300: #67E8F9;
+  --cyan-200: #A5F3FC;
+
+  --orange-600: #EA580C;
+  --orange-500: #F97316;
+  --orange-400: #FB923C;
+  --orange-300: #FDBA74;
+
+  --white: #FFFFFF;
+  --white-90: rgba(255,255,255,0.9);
+  --white-70: rgba(255,255,255,0.7);
+  --white-50: rgba(255,255,255,0.5);
+  --white-30: rgba(255,255,255,0.3);
+  --white-10: rgba(255,255,255,0.1);
+  --white-05: rgba(255,255,255,0.05);
+
+  /* ── GRADIENTS ── */
+  --grad-primary: linear-gradient(135deg, var(--blue-400), var(--purple-600));
+  --grad-secondary: linear-gradient(135deg, var(--cyan-500), var(--blue-400));
+  --grad-accent: linear-gradient(135deg, var(--orange-500), var(--purple-600));
+  --grad-neon: linear-gradient(90deg, var(--cyan-400), var(--blue-400), var(--purple-500));
+  --grad-hero: radial-gradient(ellipse at 70% 50%, rgba(30,144,255,0.15) 0%, transparent 60%),
+               radial-gradient(ellipse at 20% 80%, rgba(124,58,237,0.15) 0%, transparent 60%),
+               radial-gradient(ellipse at 50% 20%, rgba(6,182,212,0.08) 0%, transparent 50%);
+  --grad-card: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  --grad-glass: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+  --grad-text: linear-gradient(135deg, var(--cyan-400), var(--blue-300), var(--purple-400));
+  --grad-orange-pink: linear-gradient(135deg, var(--orange-500), #EC4899);
+
+  /* ── GLASS EFFECTS ── */
+  --glass-bg: rgba(255,255,255,0.05);
+  --glass-border: rgba(255,255,255,0.12);
+  --glass-blur: blur(20px);
+  --glass-blur-sm: blur(10px);
+  --glass-blur-lg: blur(40px);
+
+  /* ── SHADOWS ── */
+  --shadow-glow-blue: 0 0 30px rgba(30,144,255,0.3), 0 0 60px rgba(30,144,255,0.1);
+  --shadow-glow-purple: 0 0 30px rgba(124,58,237,0.3), 0 0 60px rgba(124,58,237,0.1);
+  --shadow-glow-cyan: 0 0 30px rgba(6,182,212,0.3), 0 0 60px rgba(6,182,212,0.1);
+  --shadow-glow-orange: 0 0 30px rgba(249,115,22,0.3);
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.08);
+  --shadow-card-hover: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(30,144,255,0.3);
+  --shadow-nav: 0 4px 30px rgba(0,0,0,0.4);
+  --shadow-btn: 0 8px 25px rgba(30,144,255,0.4);
+  --shadow-btn-hover: 0 15px 40px rgba(30,144,255,0.5);
+
+  /* ── TYPOGRAPHY ── */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+
+  --text-xs: clamp(0.65rem, 1.5vw, 0.75rem);
+  --text-sm: clamp(0.75rem, 2vw, 0.875rem);
+  --text-base: clamp(0.875rem, 2.5vw, 1rem);
+  --text-md: clamp(1rem, 2.5vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 3vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 3.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 4vw, 2rem);
+  --text-3xl: clamp(1.75rem, 5vw, 2.5rem);
+  --text-4xl: clamp(2rem, 6vw, 3.5rem);
+  --text-5xl: clamp(2.5rem, 8vw, 5rem);
+  --text-hero: clamp(2.5rem, 7vw, 5.5rem);
+
+  /* ── SPACING ── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* ── BORDERS ── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+  --border-glass: 1px solid var(--glass-border);
+  --border-blue: 1px solid rgba(30,144,255,0.3);
+  --border-purple: 1px solid rgba(124,58,237,0.3);
+
+  /* ── TRANSITIONS ── */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-smooth: 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* ── Z-INDEX ── */
+  --z-base: 1;
+  --z-above: 10;
+  --z-modal: 100;
+  --z-nav: 1000;
+  --z-tooltip: 2000;
+  --z-overlay: 9999;
+
+  /* ── LAYOUT ── */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1440px;
+  --nav-height: 80px;
+
+  /* ── COMPONENTS ── */
+  --card-padding: clamp(1rem, 3vw, 1.75rem);
+  --section-padding: clamp(3rem, 8vw, 6rem);
+}

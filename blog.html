@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Stackly Tech Blog — Latest Tech News, Buying Guides, Gadget Reviews, Electronics Tips, and Featured Articles." />
+  <title>Blog — Stackly Electronics</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/blog.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="logo" aria-label="Stackly Electronics - Home">
+          <div class="logo__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="logo__text">STACK<span>LY</span></span>
+            <span class="logo__tagline">Electronics</span>
+          </div>
+        </a>
+        <div class="nav-links" role="menubar">
+          <a href="index.html" class="nav-link" role="menuitem">Home</a>
+          <a href="about.html" class="nav-link" role="menuitem">About</a>
+          <a href="services.html" class="nav-link" role="menuitem">Services</a>
+          <a href="blog.html" class="nav-link active" role="menuitem">Blog</a>
+          <a href="contact.html" class="nav-link" role="menuitem">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <a href="create-account.html" class="btn btn-primary btn-sm magnetic" id="nav-get-started">Get Started</a>
+          <a href="login.html" class="btn btn-secondary btn-sm" id="nav-login">Login</a>
+          <button class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false" id="hamburger-btn">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="about.html" class="nav-link">ℹ️ About</a>
+      <a href="services.html" class="nav-link">⚙️ Services</a>
+      <a href="blog.html" class="nav-link active">📰 Blog</a>
+      <a href="contact.html" class="nav-link">📞 Contact</a>
+      <div class="mobile-nav-actions">
+        <a href="create-account.html" class="btn btn-primary">Get Started</a>
+        <a href="login.html" class="btn btn-secondary">Login</a>
+      </div>
+    </nav>
+  </nav>
+
+  <!-- Blog Hero -->
+  <section class="blog-hero" aria-label="Blog Hero">
+    <div class="container">
+      <div class="blog-hero-content">
+        <div class="section-label reveal">Tech Insights</div>
+        <h1 class="blog-hero-title reveal delay-1">The Stackly <span class="text-gradient">Tech Hub</span></h1>
+        <p class="blog-hero-desc reveal delay-2">Stay ahead of the curve with expert technology reviews, detailed buying guides, and electronics troubleshooting tips.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Filter Bar -->
+  <div class="container">
+    <div class="category-filter-bar reveal">
+      <button class="filter-btn active" onclick="location.href='404.html'">All Articles</button>
+      <button class="filter-btn" onclick="location.href='404.html'">Buying Guides</button>
+      <button class="filter-btn" onclick="location.href='404.html'">Gadget Reviews</button>
+      <button class="filter-btn" onclick="location.href='404.html'">Electronics Tips</button>
+      <button class="filter-btn" onclick="location.href='404.html'">Latest Tech News</button>
+    </div>
+  </div>
+
+  <!-- Featured Article Section -->
+  <section class="section featured-article-sec" aria-label="Featured Article">
+    <div class="container">
+      <div class="featured-article-card reveal">
+        <div class="featured-img-wrap">
+          <img src="images/product-laptop.webp" alt="Featured Tech Article" />
+        </div>
+        <div class="featured-content">
+          <div class="featured-badge">⭐ FEATURED ARTICLE</div>
+          <h2 class="featured-title">The Complete Laptop Buyer's Guide: Finding Your Perfect Match</h2>
+          <p class="featured-excerpt">Whether you are a developer, gamer, designer, or casual student, finding the right workstation configuration can be complex. We break down CPUs, GPUs, RAM, and thermals in our ultimate guide.</p>
+          <div class="featured-meta">
+            <span>📅 July 2, 2025</span>
+            <span>⏱️ 10 min read</span>
+            <button class="btn btn-primary btn-sm magnetic" style="margin-left: auto" onclick="location.href='404.html'">Read Article</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Articles Grid Section -->
+  <section class="section articles-sec" aria-label="Latest Articles">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Latest <span class="highlight">Articles & Guides</span></h2>
+        <p class="section-subtitle">Read carefully researched analyses and setup guides prepared by our expert engineering team</p>
+      </div>
+
+      <div class="blog-grid" data-stagger="0.1">
+        <!-- Article 1 -->
+        <article class="blog-card reveal tilt-card" onclick="location.href='404.html'">
+          <div class="blog-card__image">
+            <img src="images/product-headphones.webp" alt="Headphones ANC Battle" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Gadget Reviews</div>
+            <h3 class="blog-card__title">ANC Headphone Battle: Sony WH-1000XM5 vs Bose QC Ultra</h3>
+            <p class="blog-card__excerpt">Which active noise cancelling flagship headphone reigns supreme in comfort, sound depth, and mic separation?</p>
+            <div class="blog-card__meta">
+              <span>📅 June 28, 2025</span>
+              <span>⏱️ 7 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="blog-card reveal tilt-card" onclick="location.href='404.html'">
+          <div class="blog-card__image">
+            <img src="images/product-smartwatch.webp" alt="Wearable Smartwatch health tracking" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Electronics Tips</div>
+            <h3 class="blog-card__title">How to Maximize Your Smartwatch Battery Life</h3>
+            <p class="blog-card__excerpt">Get the most out of your wearable. Simple tweaks, configurations and settings adjustments to save battery power.</p>
+            <div class="blog-card__meta">
+              <span>📅 June 24, 2025</span>
+              <span>⏱️ 5 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="blog-card reveal tilt-card" onclick="location.href='404.html'">
+          <div class="blog-card__image">
+            <img src="images/product-smartphone.webp" alt="Smartphone Camera Settings" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Electronics Tips</div>
+            <h3 class="blog-card__title">Pro Photography with Flagship Smartphones</h3>
+            <p class="blog-card__excerpt">Unlock hidden camera modes, manual exposure, and RAW shooting features to capture professional photographs.</p>
+            <div class="blog-card__meta">
+              <span>📅 June 20, 2025</span>
+              <span>⏱️ 6 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 4 -->
+        <article class="blog-card reveal tilt-card" onclick="location.href='404.html'">
+          <div class="blog-card__image">
+            <img src="images/product-laptop.webp" alt="PC Custom Builds guide" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Buying Guides</div>
+            <h3 class="blog-card__title">Building Your Custom PC: Step-by-Step for Beginners</h3>
+            <p class="blog-card__excerpt">Avoid common compatibility issues, socket damages, and thermal application errors in our comprehensive build walkthrough.</p>
+            <div class="blog-card__meta">
+              <span>📅 June 15, 2025</span>
+              <span>⏱️ 12 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 5 -->
+        <article class="blog-card reveal tilt-card" onclick="location.href='404.html'">
+          <div class="blog-card__image">
+            <img src="images/product-headphones.webp" alt="Premium audio formats" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Latest Tech News</div>
+            <h3 class="blog-card__title">Hi-Res Lossless Audio Formats Explained</h3>
+            <p class="blog-card__excerpt">Demystifying FLAC, ALAC, WAV, and high-resolution stream quality codecs. Does it make a real auditory difference?</p>
+            <div class="blog-card__meta">
+              <span>📅 June 11, 2025</span>
+              <span>⏱️ 8 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 6 -->
+        <article class="blog-card reveal tilt-card" onclick="location.href='404.html'">
+          <div class="blog-card__image">
+            <img src="images/product-smartwatch.webp" alt="IoT Smart Home devices" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Latest Tech News</div>
+            <h3 class="blog-card__title">Smart Home Standards: What is Matter and Thread?</h3>
+            <p class="blog-card__excerpt">Understand the new universal standards that allow smart electronics from different manufacturers to integrate seamlessly.</p>
+            <div class="blog-card__meta">
+              <span>📅 June 08, 2025</span>
+              <span>⏱️ 9 min read</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination reveal">
+        <button class="page-num active">1</button>
+        <button class="page-num" onclick="location.href='404.html'">2</button>
+        <button class="page-num" onclick="location.href='404.html'">3</button>
+        <button class="page-num" onclick="location.href='404.html'">»</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__main">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a href="index.html" class="logo">
+              <div class="logo__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <span class="logo__text">STACK<span>LY</span></span>
+                <span class="logo__tagline">Electronics</span>
+              </div>
+            </a>
+            <p class="footer__desc">India's most trusted premium electronics store. We bring you the best in tech with genuine products, amazing prices, and world-class service.</p>
+            <div class="footer-socials" aria-label="Social media links">
+              <a href="404.html" class="social-btn" aria-label="Facebook">f</a>
+              <a href="404.html" class="social-btn" aria-label="Twitter/X">𝕏</a>
+              <a href="404.html" class="social-btn" aria-label="Instagram">📸</a>
+              <a href="404.html" class="social-btn" aria-label="LinkedIn">in</a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="footer__col-title">Quick Links</h3>
+            <nav class="footer__links">
+              <a href="index.html" class="footer__link">Home</a>
+              <a href="about.html" class="footer__link">About Us</a>
+              <a href="services.html" class="footer__link">Services</a>
+              <a href="blog.html" class="footer__link">Blog</a>
+              <a href="contact.html" class="footer__link">Contact</a>
+            </nav>
+          </div>
+
+          <div>
+            <h3 class="footer__col-title">Categories</h3>
+            <nav class="footer__links">
+              <a href="404.html" class="footer__link">Laptops & Computers</a>
+              <a href="404.html" class="footer__link">Smartphones</a>
+              <a href="404.html" class="footer__link">Audio & Headphones</a>
+              <a href="404.html" class="footer__link">Wearables</a>
+              <a href="404.html" class="footer__link">Gaming</a>
+            </nav>
+          </div>
+
+          <div>
+            <h3 class="footer__col-title">Contact Us</h3>
+            <div class="footer__links">
+              <div class="footer__link" style="cursor:default;transform:none">📍 42, Tech Hub, Koramangala, Bangalore</div>
+              <a href="tel:+918001234567" class="footer__link">📞 +91 800 123 4567</a>
+              <a href="mailto:support@stackly.in" class="footer__link">✉️ support@stackly.in</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2025 Stackly Electronics Pvt. Ltd. All rights reserved.</p>
+        <nav class="footer__bottom-links">
+          <a href="404.html" class="footer__bottom-link">Privacy Policy</a>
+          <a href="404.html" class="footer__bottom-link">Terms of Service</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" aria-label="Back to top" id="back-to-top">↑</button>
+
+  <script src="js/core.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

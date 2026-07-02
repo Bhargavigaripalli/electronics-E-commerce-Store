@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Stackly Electronics — Premium Electronics E-Commerce Store. Shop the latest laptops, smartphones, gadgets & more with unbeatable deals, fast delivery and warranty." />
+  <meta name="keywords" content="electronics, laptops, smartphones, gadgets, headphones, smartwatch, buy online, stackly electronics" />
+  <meta name="author" content="Stackly Electronics" />
+  <meta property="og:title" content="Stackly Electronics — Future of Tech Shopping" />
+  <meta property="og:description" content="Premium electronics store with the best prices, fast delivery, and genuine warranty." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/hero-showcase.webp" />
+  <meta name="theme-color" content="#0A0E1A" />
+  <title>Stackly Electronics — Future of Tech Shopping</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <style>
+    /* ── ADDITIONAL HOME STYLES ── */
+    .best-sellers { background: var(--navy-800); }
+    .featured-products { background: var(--navy-900); }
+    .categories-section { background: var(--navy-800); }
+    .why-choose { background: var(--navy-900); }
+    .brands-section { background: var(--navy-800); padding: var(--section-padding) 0; }
+    .reviews-section { background: var(--navy-900); }
+    .blog-section { background: var(--navy-800); }
+    .faq-section { background: var(--navy-900); }
+    .newsletter-section { background: var(--navy-800); }
+    .cta-section { padding: var(--section-padding) 0; }
+
+    /* Wave divider */
+    .wave-sep {
+      position: relative;
+      height: 60px;
+      overflow: hidden;
+    }
+    .wave-sep svg { width: 100%; height: 100%; }
+
+    /* Sale badge */
+    .sale-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.3rem 0.875rem;
+      background: rgba(249,115,22,0.15);
+      border: 1px solid rgba(249,115,22,0.3);
+      border-radius: var(--radius-full);
+      color: var(--orange-400);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+    .sale-tag .dot {
+      width: 6px; height: 6px;
+      background: var(--orange-400);
+      border-radius: 50%;
+      animation: pulseGlow 1s ease-in-out infinite;
+    }
+
+    /* Category icon colors */
+    .cat-1 { background: linear-gradient(135deg, #1E90FF, #7C3AED); }
+    .cat-2 { background: linear-gradient(135deg, #06B6D4, #1E90FF); }
+    .cat-3 { background: linear-gradient(135deg, #F97316, #EC4899); }
+    .cat-4 { background: linear-gradient(135deg, #10B981, #06B6D4); }
+    .cat-5 { background: linear-gradient(135deg, #8B5CF6, #EC4899); }
+    .cat-6 { background: linear-gradient(135deg, #F59E0B, #F97316); }
+
+    /* Flash deal card */
+    .flash-deal {
+      background: var(--glass-bg);
+      border: var(--border-glass);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      transition: all var(--transition-slow);
+    }
+    .flash-deal:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card-hover), 0 0 30px rgba(249,115,22,0.2);
+      border-color: rgba(249,115,22,0.3);
+    }
+    .flash-deal__image {
+      height: 200px;
+      overflow: hidden;
+      background: var(--navy-800);
+      position: relative;
+    }
+    .flash-deal__image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+    .flash-deal:hover .flash-deal__image img { transform: scale(1.08); }
+    .flash-deal__discount {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      width: 56px; height: 56px;
+      background: var(--grad-orange-pink);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      box-shadow: 0 8px 20px rgba(249,115,22,0.4);
+    }
+    .flash-deal__body { padding: 1.25rem; }
+    .flash-deal__name { font-size: var(--text-md); font-weight: 700; margin-bottom: 0.5rem; }
+    .flash-deal__prices { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .flash-deal__progress-label { display: flex; justify-content: space-between; font-size: var(--text-xs); color: var(--white-50); margin-bottom: 0.375rem; }
+    .flash-deal__progress-label span:last-child { color: var(--orange-400); font-weight: 700; }
+
+    /* Service card for why-choose */
+    .service-feature {
+      background: var(--glass-bg);
+      border: var(--border-glass);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      text-align: center;
+      transition: all var(--transition-slow);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-feature::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--grad-primary);
+      transform: scaleX(0);
+      transition: transform var(--transition-base);
+    }
+    .service-feature:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: rgba(30,144,255,0.25);
+    }
+    .service-feature:hover::before { transform: scaleX(1); }
+    .service-feature-icon {
+      width: 64px; height: 64px;
+      border-radius: var(--radius-xl);
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+    }
+    .service-feature h4 { font-size: var(--text-lg); font-weight: 700; margin-bottom: 0.5rem; }
+    .service-feature p { font-size: var(--text-sm); color: var(--white-50); line-height: 1.65; }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 768px) { .faq-grid { grid-template-columns: 1fr; } }
+
+    /* Brand item */
+    .brand-logos-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 1024px) { .brand-logos-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 768px) { .brand-logos-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 480px) { .brand-logos-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Floating particles */
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--blue-300);
+      opacity: 0;
+      animation: particleFloat linear infinite;
+    }
+    @keyframes particleFloat {
+      0% { transform: translateY(100%) translateX(0); opacity: 0; }
+      5% { opacity: 0.6; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-20vh) translateX(50px); opacity: 0; }
+    }
+
+    /* Hero disc banner */
+    .live-deals-bar {
+      background: linear-gradient(90deg, rgba(249,115,22,0.2), rgba(124,58,237,0.2));
+      border-bottom: 1px solid rgba(249,115,22,0.2);
+      padding: 0.625rem 0;
+      overflow: hidden;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      z-index: calc(var(--z-nav) - 1);
+      font-size: var(--text-xs);
+    }
+    .live-deals-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+    .live-deal-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--white-80);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .live-deal-item .accent { color: var(--orange-400); font-weight: 700; }
+    .live-deal-dot { width: 6px; height: 6px; background: var(--orange-400); border-radius: 50%; flex-shrink: 0; }
+
+    body.has-deals-bar { padding-top: calc(var(--nav-height) + 36px); }
+    body.has-deals-bar .hero { padding-top: calc(var(--nav-height) + 36px); }
+    body.has-deals-bar .navbar { top: 36px; }
+
+    @media (max-width: 768px) {
+      .live-deals-bar { display: none; }
+      body.has-deals-bar { padding-top: 0; }
+      body.has-deals-bar .hero { padding-top: var(--nav-height); }
+      body.has-deals-bar .navbar { top: 0; }
+    }
+
+    /* Hero visual grid */
+    .hero-products-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1rem;
+      height: 100%;
+    }
+    .hero-product-card {
+      background: var(--glass-bg);
+      border: var(--border-glass);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: all var(--transition-slow);
+      cursor: pointer;
+      position: relative;
+    }
+    .hero-product-card:hover {
+      transform: scale(1.03);
+      border-color: rgba(30,144,255,0.3);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .hero-product-card.large {
+      grid-row: span 2;
+    }
+    .hero-product-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      min-height: 160px;
+    }
+    .hero-product-card.large img { min-height: 380px; }
+    .hero-product-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(10,14,26,0.9));
+      padding: 1.25rem 1rem 1rem;
+    }
+    .hero-product-name {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+    .hero-product-price {
+      font-size: var(--text-md);
+      font-weight: 800;
+      background: var(--grad-neon);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+
+<body class="has-deals-bar">
+
+  <!-- Live Deals Bar -->
+  <div class="live-deals-bar" aria-label="Live deals ticker">
+    <div class="live-deals-track">
+      <div class="live-deal-item"><span class="live-deal-dot"></span> <span class="accent">⚡ FLASH SALE:</span> Up to 60% OFF on Laptops — Use code <span class="accent">STACK60</span></div>
+      <div class="live-deal-item"><span class="live-deal-dot"></span> Free Delivery on orders above ₹999 | <span class="accent">2-Year Warranty</span> on all products</div>
+      <div class="live-deal-item"><span class="live-deal-dot"></span> <span class="accent">NEW ARRIVALS:</span> iPhone 16 Pro Max · Samsung Galaxy S25 · Apple Watch Ultra 2</div>
+      <div class="live-deal-item"><span class="live-deal-dot"></span> No Cost EMI available on orders above ₹5,000 | <span class="accent">Exchange Offer: Save up to ₹12,000</span></div>
+      <div class="live-deal-item"><span class="live-deal-dot"></span> <span class="accent">⚡ FLASH SALE:</span> Up to 60% OFF on Laptops — Use code <span class="accent">STACK60</span></div>
+      <div class="live-deal-item"><span class="live-deal-dot"></span> Free Delivery on orders above ₹999 | <span class="accent">2-Year Warranty</span> on all products</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ NAVBAR ══ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar__inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo" aria-label="Stackly Electronics - Home">
+          <div class="logo__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="logo__text">STACK<span>LY</span></span>
+            <span class="logo__tagline">Electronics</span>
+          </div>
+        </a>
+
+        <!-- Nav Links -->
+        <div class="nav-links" role="menubar">
+          <a href="index.html" class="nav-link" role="menuitem">Home</a>
+          <a href="about.html" class="nav-link" role="menuitem">About</a>
+          <a href="services.html" class="nav-link" role="menuitem">Services</a>
+          <a href="blog.html" class="nav-link" role="menuitem">Blog</a>
+          <a href="contact.html" class="nav-link" role="menuitem">Contact</a>
+        </div>
+
+        <!-- Nav Actions -->
+        <div class="nav-actions">
+          <a href="create-account.html" class="btn btn-primary btn-sm magnetic" id="nav-get-started">Get Started</a>
+          <a href="login.html" class="btn btn-secondary btn-sm" id="nav-login">Login</a>
+          <button class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false" id="hamburger-btn">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="about.html" class="nav-link">ℹ️ About</a>
+      <a href="services.html" class="nav-link">⚙️ Services</a>
+      <a href="blog.html" class="nav-link">📰 Blog</a>
+      <a href="contact.html" class="nav-link">📞 Contact</a>
+      <div class="mobile-nav-actions">
+        <a href="create-account.html" class="btn btn-primary">Get Started</a>
+        <a href="login.html" class="btn btn-secondary">Login</a>
+      </div>
+    </nav>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════ HERO ══ -->
+  <section class="hero" id="hero" aria-label="Hero section">
+
+    <!-- Animated Background -->
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-grid-pattern"></div>
+      <div class="hero-animated-bg">
+        <div class="orb-1"></div>
+        <div class="orb-2"></div>
+        <div class="orb-3"></div>
+      </div>
+      <!-- Particles -->
+      <div class="hero-particles" id="heroParticles"></div>
+    </div>
+
+    <!-- Left: Content -->
+    <div class="hero-content">
+      <div class="hero-badge" role="banner">
+        <div class="hero-badge-dot hero-badge-pulse">⚡</div>
+        <span>India's #1 Premium Electronics Store</span>
+        <div class="sale-tag"><span class="dot"></span> LIVE SALE</div>
+      </div>
+
+      <h1 class="hero-headline" id="hero-title">
+        <span class="line-1">The Future of</span>
+        <span class="line-2">
+          <span data-typing='["Tech Shopping","Smart Gadgets","Premium Sound","Digital Life"]'>Tech Shopping</span><span class="typing-cursor" aria-hidden="true"></span>
+        </span>
+        <span class="line-3">is Here.</span>
+      </h1>
+
+      <p class="hero-desc">
+        Discover 50,000+ premium electronics — from flagship smartphones to pro-grade laptops, wireless earbuds to smart home devices. Unbeatable prices. Genuine warranty. Lightning-fast delivery.
+      </p>
+
+      <div class="hero-cta">
+        <a href="create-account.html" class="btn btn-primary btn-xl magnetic" id="hero-shop-now" aria-label="Shop Now">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4V2H5v2H3a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-2V2h-2v2H7zm11 2v2h-2V6H8v2H6V6H4v12h16V6h-2z"/></svg>
+          Shop Now
+        </a>
+        <a href="404.html" class="btn btn-secondary btn-xl" id="hero-view-deals" aria-label="View Deals">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-4h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z"/></svg>
+          View Deals
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <div class="hero-stat-number" data-counter data-target="50000" data-suffix="+" data-duration="2500">50K+</div>
+          <div class="hero-stat-label">Products</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-number" data-counter data-target="2" data-suffix="M+" data-duration="2000">2M+</div>
+          <div class="hero-stat-label">Happy Customers</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-number" data-counter data-target="4.9" data-suffix="★" data-duration="1800" data-decimals="1">4.9★</div>
+          <div class="hero-stat-label">Avg Rating</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Visual Products Grid -->
+    <div class="hero-visual" aria-label="Featured products showcase">
+      <div class="hero-image-container" data-parallax="0.03">
+        <div class="hero-products-grid">
+          <!-- Large product -->
+          <div class="hero-product-card large tilt-card" data-tilt="5" onclick="location.href='404.html'">
+            <img src="images/product-laptop.webp" alt="Premium Laptop" loading="eager" />
+            <div class="hero-product-overlay">
+              <div class="hero-product-name">UltraBook Pro X1</div>
+              <div class="hero-product-price">₹89,999</div>
+            </div>
+            <div class="product-card__badge badge-hot" style="top:0.75rem;left:0.75rem">🔥 HOT</div>
+          </div>
+          <!-- Small products -->
+          <div class="hero-product-card tilt-card" data-tilt="5" onclick="location.href='404.html'">
+            <img src="images/product-smartphone.webp" alt="Flagship Smartphone" loading="eager" />
+            <div class="hero-product-overlay">
+              <div class="hero-product-name">X20 Ultra</div>
+              <div class="hero-product-price">₹74,999</div>
+            </div>
+            <div class="product-card__badge badge-new" style="top:0.5rem;left:0.5rem">NEW</div>
+          </div>
+          <div class="hero-product-card tilt-card" data-tilt="5" onclick="location.href='404.html'">
+            <img src="images/product-headphones.webp" alt="Premium Headphones" loading="eager" />
+            <div class="hero-product-overlay">
+              <div class="hero-product-name">AuraSound Pro</div>
+              <div class="hero-product-price">₹24,999</div>
+            </div>
+            <div class="product-card__badge badge-sale" style="top:0.5rem;left:0.5rem">-40%</div>
+          </div>
+        </div>
+
+        <!-- Floating info cards -->
+        <div class="hero-float-card card-offer" aria-hidden="true" style="top:5%;left:-18%">
+          <div class="float-card-icon orange">🏷️</div>
+          <div class="float-card-text">
+            <span class="float-card-label">Limited Offer</span>
+            <span class="float-card-value">Up to 60% OFF</span>
+          </div>
+        </div>
+        <div class="hero-float-card card-rating" aria-hidden="true" style="bottom:22%;left:-12%">
+          <div class="float-card-icon yellow">⭐</div>
+          <div class="float-card-text">
+            <span class="float-card-label">Customer Rating</span>
+            <span class="float-card-value">4.9 / 5.0</span>
+          </div>
+        </div>
+        <div class="hero-float-card card-shipping" aria-hidden="true" style="top:12%;right:-12%">
+          <div class="float-card-icon cyan">🚚</div>
+          <div class="float-card-text">
+            <span class="float-card-label">Free Delivery</span>
+            <span class="float-card-value">Same Day</span>
+          </div>
+        </div>
+        <div class="hero-float-card card-warranty" aria-hidden="true" style="bottom:8%;right:-8%">
+          <div class="float-card-icon purple">🛡️</div>
+          <div class="float-card-text">
+            <span class="float-card-label">Warranty</span>
+            <span class="float-card-value">2 Years</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;opacity:0.5;animation:float 2s ease-in-out infinite" aria-hidden="true">
+      <span style="font-size:var(--text-xs);color:var(--white-50);letter-spacing:0.1em;text-transform:uppercase">Scroll</span>
+      <div style="width:1px;height:40px;background:linear-gradient(to bottom,var(--blue-400),transparent)"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ CATEGORIES ══ -->
+  <section class="section categories-section" id="categories" aria-label="Product categories">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Browse by Category</div>
+        <h2 class="section-title">Shop by <span class="highlight">Category</span></h2>
+        <p class="section-subtitle">Explore our vast collection across all major electronics segments</p>
+      </div>
+
+      <div class="categories-grid" data-stagger="0.08">
+        <a href="404.html" class="category-card reveal" aria-label="Laptops & Computers">
+          <div class="category-icon cat-1" style="width:70px;height:70px;border-radius:var(--radius-xl);display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 8px 25px rgba(30,144,255,0.3)">💻</div>
+          <div class="category-name">Laptops</div>
+          <div class="category-count">1,240 products</div>
+        </a>
+        <a href="404.html" class="category-card reveal" aria-label="Smartphones">
+          <div class="category-icon cat-2" style="width:70px;height:70px;border-radius:var(--radius-xl);display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 8px 25px rgba(6,182,212,0.3)">📱</div>
+          <div class="category-name">Smartphones</div>
+          <div class="category-count">2,870 products</div>
+        </a>
+        <a href="404.html" class="category-card reveal" aria-label="Audio & Headphones">
+          <div class="category-icon cat-3" style="width:70px;height:70px;border-radius:var(--radius-xl);display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 8px 25px rgba(249,115,22,0.3)">🎧</div>
+          <div class="category-name">Audio</div>
+          <div class="category-count">956 products</div>
+        </a>
+        <a href="404.html" class="category-card reveal" aria-label="Smart Watches">
+          <div class="category-icon cat-4" style="width:70px;height:70px;border-radius:var(--radius-xl);display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 8px 25px rgba(16,185,129,0.3)">⌚</div>
+          <div class="category-name">Wearables</div>
+          <div class="category-count">430 products</div>
+        </a>
+        <a href="404.html" class="category-card reveal" aria-label="Gaming">
+          <div class="category-icon cat-5" style="width:70px;height:70px;border-radius:var(--radius-xl);display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 8px 25px rgba(139,92,246,0.3)">🎮</div>
+          <div class="category-name">Gaming</div>
+          <div class="category-count">785 products</div>
+        </a>
+        <a href="404.html" class="category-card reveal" aria-label="Cameras">
+          <div class="category-icon cat-6" style="width:70px;height:70px;border-radius:var(--radius-xl);display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 8px 25px rgba(245,158,11,0.3)">📷</div>
+          <div class="category-name">Cameras</div>
+          <div class="category-count">610 products</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ FEATURED PRODUCTS ══ -->
+  <section class="section featured-products" id="featured" aria-label="Featured products">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Handpicked for You</div>
+        <h2 class="section-title">Featured <span class="highlight">Products</span></h2>
+        <p class="section-subtitle">Top-rated electronics chosen by our expert team for premium performance</p>
+      </div>
+
+      <div class="products-grid" data-stagger="0.1">
+        <!-- Product 1 -->
+        <article class="product-card tilt-card reveal" aria-label="UltraBook Pro X1">
+          <div class="product-card__image">
+            <span class="product-card__badge badge-hot">🔥 HOT</span>
+            <img src="images/product-laptop.webp" alt="UltraBook Pro X1" loading="lazy" />
+            <div class="product-card__actions">
+              <button class="btn-icon" aria-label="Add to wishlist" onclick="location.href='404.html'">❤️</button>
+              <button class="btn-icon" aria-label="Quick view" onclick="location.href='404.html'">👁️</button>
+              <button class="btn-icon" aria-label="Compare" onclick="location.href='404.html'">⚖️</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">Apple</div>
+            <div class="product-card__name">UltraBook Pro X1 M3 Chip 16GB</div>
+            <div class="product-card__rating">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              <span class="rating-count">(4.9 · 2.1k reviews)</span>
+            </div>
+            <div class="product-card__price">
+              <span class="price-current">₹89,999</span>
+              <span class="price-original">₹1,19,999</span>
+              <span class="price-discount">-25%</span>
+            </div>
+            <button class="btn btn-primary w-full mt-4" style="width:100%;justify-content:center;margin-top:1rem" onclick="location.href='404.html'" aria-label="Add laptop to cart">Add to Cart 🛒</button>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product-card tilt-card reveal" aria-label="Sonic X20 Smartphone">
+          <div class="product-card__image">
+            <span class="product-card__badge badge-new">✨ NEW</span>
+            <img src="images/product-smartphone.webp" alt="Sonic X20 Ultra Smartphone" loading="lazy" />
+            <div class="product-card__actions">
+              <button class="btn-icon" aria-label="Add to wishlist" onclick="location.href='404.html'">❤️</button>
+              <button class="btn-icon" aria-label="Quick view" onclick="location.href='404.html'">👁️</button>
+              <button class="btn-icon" aria-label="Compare" onclick="location.href='404.html'">⚖️</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">Samsung</div>
+            <div class="product-card__name">Galaxy X20 Ultra 5G 256GB</div>
+            <div class="product-card__rating">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              <span class="rating-count">(4.8 · 3.4k reviews)</span>
+            </div>
+            <div class="product-card__price">
+              <span class="price-current">₹74,999</span>
+              <span class="price-original">₹89,999</span>
+              <span class="price-discount">-17%</span>
+            </div>
+            <button class="btn btn-primary w-full mt-4" style="width:100%;justify-content:center;margin-top:1rem" onclick="location.href='404.html'" aria-label="Add smartphone to cart">Add to Cart 🛒</button>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product-card tilt-card reveal" aria-label="AuraSound Pro Headphones">
+          <div class="product-card__image">
+            <span class="product-card__badge badge-sale">-40% OFF</span>
+            <img src="images/product-headphones.webp" alt="AuraSound Pro Headphones" loading="lazy" />
+            <div class="product-card__actions">
+              <button class="btn-icon" aria-label="Add to wishlist" onclick="location.href='404.html'">❤️</button>
+              <button class="btn-icon" aria-label="Quick view" onclick="location.href='404.html'">👁️</button>
+              <button class="btn-icon" aria-label="Compare" onclick="location.href='404.html'">⚖️</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">Sony</div>
+            <div class="product-card__name">AuraSound Pro ANC Headphones</div>
+            <div class="product-card__rating">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star" style="color:#475569">★</span>
+              <span class="rating-count">(4.7 · 1.8k reviews)</span>
+            </div>
+            <div class="product-card__price">
+              <span class="price-current">₹24,999</span>
+              <span class="price-original">₹41,990</span>
+              <span class="price-discount">-40%</span>
+            </div>
+            <button class="btn btn-primary w-full mt-4" style="width:100%;justify-content:center;margin-top:1rem" onclick="location.href='404.html'" aria-label="Add headphones to cart">Add to Cart 🛒</button>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="product-card tilt-card reveal" aria-label="ProWatch Ultra Smart Watch">
+          <div class="product-card__image">
+            <span class="product-card__badge badge-best">⭐ BEST</span>
+            <img src="images/product-smartwatch.webp" alt="ProWatch Ultra Smartwatch" loading="lazy" />
+            <div class="product-card__actions">
+              <button class="btn-icon" aria-label="Add to wishlist" onclick="location.href='404.html'">❤️</button>
+              <button class="btn-icon" aria-label="Quick view" onclick="location.href='404.html'">👁️</button>
+              <button class="btn-icon" aria-label="Compare" onclick="location.href='404.html'">⚖️</button>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__brand">Garmin</div>
+            <div class="product-card__name">ProWatch Ultra GPS Titanium</div>
+            <div class="product-card__rating">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              <span class="rating-count">(4.9 · 890 reviews)</span>
+            </div>
+            <div class="product-card__price">
+              <span class="price-current">₹49,999</span>
+              <span class="price-original">₹64,999</span>
+              <span class="price-discount">-23%</span>
+            </div>
+            <button class="btn btn-primary w-full mt-4" style="width:100%;justify-content:center;margin-top:1rem" onclick="location.href='404.html'" aria-label="Add smartwatch to cart">Add to Cart 🛒</button>
+          </div>
+        </article>
+      </div>
+
+      <div style="text-align:center;margin-top:3rem">
+        <a href="404.html" class="btn btn-outline btn-lg magnetic" id="view-all-products">View All Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ WHY CHOOSE US ══ -->
+  <section class="section why-choose" id="why-us" aria-label="Why choose Stackly Electronics">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Our Advantages</div>
+        <h2 class="section-title">Why Choose <span class="highlight">Stackly?</span></h2>
+        <p class="section-subtitle">We deliver more than just products — we deliver trust, value, and experience</p>
+      </div>
+
+      <div class="why-grid">
+        <!-- Features left -->
+        <div>
+          <div class="why-feature reveal reveal-left">
+            <div class="why-feature-icon">🚀</div>
+            <div class="why-feature-body">
+              <h4>Lightning Fast Delivery</h4>
+              <p>Same-day delivery in 50+ cities. Order before 2 PM for guaranteed same-day dispatch. Real-time tracking included.</p>
+            </div>
+          </div>
+          <div class="why-feature reveal reveal-left delay-2">
+            <div class="why-feature-icon" style="background:linear-gradient(135deg,var(--cyan-500),var(--blue-400))">🛡️</div>
+            <div class="why-feature-body">
+              <h4>100% Genuine Products</h4>
+              <p>Every product comes with official manufacturer warranty. We are authorized partners of 200+ global brands.</p>
+            </div>
+          </div>
+          <div class="why-feature reveal reveal-left delay-3">
+            <div class="why-feature-icon" style="background:linear-gradient(135deg,var(--orange-500),#EC4899)">💳</div>
+            <div class="why-feature-body">
+              <h4>Flexible EMI Options</h4>
+              <p>No-cost EMI on 24+ months. Compatible with all major banks, credit cards, and digital wallets.</p>
+            </div>
+          </div>
+          <div class="why-feature reveal reveal-left delay-4">
+            <div class="why-feature-icon" style="background:linear-gradient(135deg,var(--purple-600),var(--blue-400))">🔒</div>
+            <div class="why-feature-body">
+              <h4>Secure Payments</h4>
+              <p>256-bit SSL encryption, PCI-DSS compliant. Your data and money are always 100% protected.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats right -->
+        <div>
+          <div class="stats-showcase">
+            <div class="stat-showcase-card reveal reveal-scale">
+              <div class="stat-showcase-icon">📦</div>
+              <div class="stat-showcase-num" data-counter data-target="50" data-suffix="K+" data-duration="2000">50K+</div>
+              <div class="stat-showcase-desc">Products in stock</div>
+            </div>
+            <div class="stat-showcase-card reveal reveal-scale delay-1">
+              <div class="stat-showcase-icon">😊</div>
+              <div class="stat-showcase-num" data-counter data-target="2" data-suffix="M+" data-duration="2000">2M+</div>
+              <div class="stat-showcase-desc">Happy customers</div>
+            </div>
+            <div class="stat-showcase-card reveal reveal-scale delay-2">
+              <div class="stat-showcase-icon">🏆</div>
+              <div class="stat-showcase-num" data-counter data-target="200" data-suffix="+" data-duration="1800">200+</div>
+              <div class="stat-showcase-desc">Brand partners</div>
+            </div>
+            <div class="stat-showcase-card reveal reveal-scale delay-3">
+              <div class="stat-showcase-icon">⭐</div>
+              <div class="stat-showcase-num" data-counter data-target="4.9" data-suffix="★" data-duration="1500" data-decimals="1">4.9★</div>
+              <div class="stat-showcase-desc">Average rating</div>
+            </div>
+          </div>
+
+          <!-- Trust badges -->
+          <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap" class="reveal">
+            <div class="tag tag-cyan">✓ ISO Certified</div>
+            <div class="tag tag-blue">✓ PCI-DSS Secure</div>
+            <div class="tag tag-purple">✓ Authorized Dealer</div>
+            <div class="tag tag-orange">✓ Award Winning</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ FLASH SALE ══ -->
+  <section class="section flash-sale" id="flash-sale" aria-label="Flash sale deals">
+    <div class="container">
+      <div class="flash-sale-header">
+        <div class="flash-sale-badge">
+          <div class="flash-icon">⚡</div>
+          <div>
+            <h2 style="font-size:var(--text-3xl);font-weight:900;margin-bottom:0.25rem">Flash <span class="text-gradient-orange">Sale</span></h2>
+            <p style="font-size:var(--text-sm);color:var(--white-50)">Deals that can't wait — grab them before they're gone!</p>
+          </div>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div data-countdown style="display:flex;align-items:center;gap:1rem;background:var(--glass-bg);border:var(--border-glass);border-radius:var(--radius-xl);padding:1.25rem 2rem;backdrop-filter:var(--glass-blur-sm)">
+          <div style="font-size:var(--text-sm);font-weight:600;color:var(--white-60);margin-right:0.5rem">Ends in:</div>
+          <div class="countdown">
+            <div class="countdown-item">
+              <span class="countdown-value" data-unit="days">00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <span class="countdown-sep">:</span>
+            <div class="countdown-item">
+              <span class="countdown-value" data-unit="hours">00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <span class="countdown-sep">:</span>
+            <div class="countdown-item">
+              <span class="countdown-value" data-unit="minutes">00</span>
+              <span class="countdown-label">Mins</span>
+            </div>
+            <span class="countdown-sep">:</span>
+            <div class="countdown-item">
+              <span class="countdown-value" data-unit="seconds">00</span>
+              <span class="countdown-label">Secs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flash Deals Grid -->
+      <div class="products-grid" data-stagger="0.1">
+        <!-- Deal 1 -->
+        <div class="flash-deal reveal tilt-card">
+          <div class="flash-deal__image">
+            <img src="images/product-laptop.webp" alt="Flash deal laptop" loading="lazy" />
+            <div class="flash-deal__discount"><span>50%</span><span>OFF</span></div>
+          </div>
+          <div class="flash-deal__body">
+            <div class="product-card__brand">Lenovo</div>
+            <div class="flash-deal__name">IdeaPad Gaming 5i RTX 4060</div>
+            <div class="flash-deal__prices">
+              <span class="price-current">₹62,999</span>
+              <span class="price-original">₹1,25,999</span>
+              <span class="price-discount">-50%</span>
+            </div>
+            <div class="flash-deal__progress-label"><span>Sold: 89%</span><span>⚡ 27 left!</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:89%;background:linear-gradient(90deg,var(--orange-500),#EC4899)"></div></div>
+            <button class="btn btn-orange w-full mt-4" style="width:100%;justify-content:center;margin-top:1rem" onclick="location.href='404.html'" aria-label="Buy gaming laptop now">Buy Now ⚡</button>
+          </div>
+        </div>
+
+        <!-- Deal 2 -->
+        <div class="flash-deal reveal tilt-card">
+          <div class="flash-deal__image">
+            <img src="images/product-smartphone.webp" alt="Flash deal smartphone" loading="lazy" />
+            <div class="flash-deal__discount"><span>35%</span><span>OFF</span></div>
+          </div>
+          <div class="flash-deal__body">
+            <div class="product-card__brand">OnePlus</div>
+            <div class="flash-deal__name">OnePlus 13 Pro 5G 512GB</div>
+            <div class="flash-deal__prices">
+              <span class="price-current">₹51,999</span>
+              <span class="price-original">₹79,999</span>
+              <span class="price-discount">-35%</span>
+            </div>
+            <div class="flash-deal__progress-label"><span>Sold: 72%</span><span>⚡ 54 left!</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:72%;background:linear-gradient(90deg,var(--orange-500),#EC4899)"></div></div>
+            <button class="btn btn-orange w-full mt-4" style="width:100%;justify-content:center;margin-top:1rem" onclick="location.href='404.html'" aria-label="Buy smartphone now">Buy Now ⚡</button>
+          </div>
+        </div>
+
+        <!-- Deal 3 -->
+        <div class="flash-deal reveal tilt-card">
+          <div class="flash-deal__image">
+            <img src="images/product-headphones.webp" alt="Flash deal headphones" loading="lazy" />
+            <div class="flash-deal__discount"><span>60%</span><span>OFF</span></div>
+          </div>
+          <div class="flash-deal__body">
+            <div class="product-card__brand">Bose</div>
+            <div class="flash-deal__name">QuietComfort 45 Wireless ANC</div>
+            <div class="flash-deal__prices">
+              <span class="price-current">₹14,999</span>
+              <span class="price-original">₹37,490</span>
+              <span class="price-discount">-60%</span>
+            </div>
+            <div class="flash-deal__progress-label"><span>Sold: 95%</span><span>⚡ 8 left!</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:95%;background:linear-gradient(90deg,#EF4444,var(--orange-500))"></div></div>
+            <button class="btn btn-orange w-full mt-4" style="width:100%;justify-content:center;margin-top:1rem" onclick="location.href='404.html'" aria-label="Buy headphones now">Buy Now ⚡</button>
+          </div>
+        </div>
+
+        <!-- Deal 4 -->
+        <div class="flash-deal reveal tilt-card">
+          <div class="flash-deal__image">
+            <img src="images/product-smartwatch.webp" alt="Flash deal smartwatch" loading="lazy" />
+            <div class="flash-deal__discount"><span>45%</span><span>OFF</span></div>
+          </div>
+          <div class="flash-deal__body">
+            <div class="product-card__brand">Apple</div>
+            <div class="flash-deal__name">Apple Watch Series 10 GPS Aluminium</div>
+            <div class="flash-deal__prices">
+              <span class="price-current">₹27,499</span>
+              <span class="price-original">₹49,999</span>
+              <span class="price-discount">-45%</span>
+            </div>
+            <div class="flash-deal__progress-label"><span>Sold: 63%</span><span>⚡ 78 left!</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:63%;background:linear-gradient(90deg,var(--orange-500),#EC4899)"></div></div>
+            <button class="btn btn-orange w-full mt-4" style="width:100%;justify-content:center;margin-top:1rem" onclick="location.href='404.html'" aria-label="Buy smartwatch now">Buy Now ⚡</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ TOP BRANDS ══ -->
+  <section class="section brands-section" id="brands" aria-label="Top brands">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Official Partners</div>
+        <h2 class="section-title">Top <span class="highlight">Brands</span></h2>
+        <p class="section-subtitle">We are authorized partners of the world's most trusted electronics brands</p>
+      </div>
+
+      <div class="brand-logos-grid" data-stagger="0.06">
+        <div class="brand-item reveal tilt-card">
+          <span class="brand-name" style="color:rgba(255,255,255,0.6)">Apple</span>
+        </div>
+        <div class="brand-item reveal tilt-card">
+          <span class="brand-name" style="color:rgba(255,255,255,0.6)">Samsung</span>
+        </div>
+        <div class="brand-item reveal tilt-card">
+          <span class="brand-name" style="color:rgba(255,255,255,0.6)">Sony</span>
+        </div>
+        <div class="brand-item reveal tilt-card">
+          <span class="brand-name" style="color:rgba(255,255,255,0.6)">Dell</span>
+        </div>
+        <div class="brand-item reveal tilt-card">
+          <span class="brand-name" style="color:rgba(255,255,255,0.6)">Bose</span>
+        </div>
+        <div class="brand-item reveal tilt-card">
+          <span class="brand-name" style="color:rgba(255,255,255,0.6)">LG</span>
+        </div>
+        <div class="brand-item reveal tilt-card">
+          <span class="brand-name" style="color:rgba(255,255,255,0.6)">OnePlus</span>
+        </div>
+        <div class="brand-item reveal tilt-card">
+          <span class="brand-name" style="color:rgba(255,255,255,0.6)">Lenovo</span>
+        </div>
+        <div class="brand-item reveal tilt-card">
+          <span class="brand-name" style="color:rgba(255,255,255,0.6)">Garmin</span>
+        </div>
+        <div class="brand-item reveal tilt-card">
+          <span class="brand-name" style="color:rgba(255,255,255,0.6)">Xiaomi</span>
+        </div>
+        <div class="brand-item reveal tilt-card">
+          <span class="brand-name" style="color:rgba(255,255,255,0.6)">Asus</span>
+        </div>
+        <div class="brand-item reveal tilt-card">
+          <span class="brand-name" style="color:rgba(255,255,255,0.6)">HP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ CUSTOMER REVIEWS ══ -->
+  <section class="section reviews-section" id="reviews" aria-label="Customer reviews">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Real Experiences</div>
+        <h2 class="section-title">What Our <span class="highlight">Customers</span> Say</h2>
+        <p class="section-subtitle">Over 2 million happy customers trust Stackly Electronics</p>
+      </div>
+
+      <div class="reviews-grid" data-stagger="0.15">
+        <!-- Review 1 -->
+        <div class="review-card reveal tilt-card">
+          <div class="stars" aria-label="5 stars">
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text">"Ordered a MacBook Pro and it arrived in perfect condition within 6 hours of placing the order. The product is 100% genuine with official Apple warranty. Customer service was absolutely outstanding. Stackly is my go-to electronics store!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">AK</div>
+            <div>
+              <div class="reviewer-name">Arjun Kapoor</div>
+              <div class="reviewer-role">Software Engineer, Bangalore</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card reveal tilt-card">
+          <div class="stars" aria-label="5 stars">
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text">"The EMI option made it so easy to buy my dream gaming setup without breaking the bank. The entire process was smooth, and the products arrived well-packaged. I've recommended Stackly to all my gaming friends!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:linear-gradient(135deg,var(--purple-600),var(--cyan-500))">PR</div>
+            <div>
+              <div class="reviewer-name">Priya Rao</div>
+              <div class="reviewer-role">Gaming Streamer, Hyderabad</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card reveal tilt-card">
+          <div class="stars" aria-label="5 stars">
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24" opacity="0.3"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text">"Best tech store in India, period. Bought Sony WH-1000XM5 during the flash sale at 45% discount. The instant exchange offer saved me ₹8,000 extra. Will definitely shop here again for all my gadget needs!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:linear-gradient(135deg,var(--orange-500),#EC4899)">VM</div>
+            <div>
+              <div class="reviewer-name">Vikram Mehta</div>
+              <div class="reviewer-role">Product Designer, Mumbai</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ BLOG ══ -->
+  <section class="section blog-section" id="blog" aria-label="Latest technology blogs">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Stay Informed</div>
+        <h2 class="section-title">Latest <span class="highlight">Tech News</span></h2>
+        <p class="section-subtitle">Expert reviews, buying guides, and the latest in tech — all in one place</p>
+      </div>
+
+      <div class="blog-grid" data-stagger="0.12">
+        <!-- Blog 1 -->
+        <a href="blog.html" class="blog-card reveal tilt-card" aria-label="Read blog: Best Laptops 2025">
+          <div class="blog-card__image">
+            <img src="images/product-laptop.webp" alt="Best laptops 2025" loading="lazy" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Buying Guide</div>
+            <h3 class="blog-card__title">Top 10 Laptops of 2025: Expert Picks for Every Budget</h3>
+            <p class="blog-card__excerpt">From ultra-budget to premium powerhouses, we've tested 50+ laptops to bring you the definitive buying guide for 2025.</p>
+            <div class="blog-card__meta">
+              <span>📅 Jun 28, 2025</span>
+              <span>⏱️ 8 min read</span>
+              <span>👁️ 24.5k views</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Blog 2 -->
+        <a href="blog.html" class="blog-card reveal tilt-card" aria-label="Read blog: Wireless earbuds guide">
+          <div class="blog-card__image">
+            <img src="images/product-headphones.webp" alt="Wireless earbuds guide" loading="lazy" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Gadget Review</div>
+            <h3 class="blog-card__title">ANC Headphones Showdown: Sony vs Bose vs Apple AirPods Max</h3>
+            <p class="blog-card__excerpt">We pit the top three noise-canceling headphones against each other in the ultimate sound quality battle.</p>
+            <div class="blog-card__meta">
+              <span>📅 Jun 25, 2025</span>
+              <span>⏱️ 12 min read</span>
+              <span>👁️ 18.2k views</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Blog 3 -->
+        <a href="blog.html" class="blog-card reveal tilt-card" aria-label="Read blog: Smartwatch tips">
+          <div class="blog-card__image">
+            <img src="images/product-smartwatch.webp" alt="Smartwatch features tips" loading="lazy" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Tech Tips</div>
+            <h3 class="blog-card__title">10 Hidden Smartwatch Features You Never Knew Existed</h3>
+            <p class="blog-card__excerpt">Unlock the full potential of your smartwatch with these little-known features that will change how you use it daily.</p>
+            <div class="blog-card__meta">
+              <span>📅 Jun 20, 2025</span>
+              <span>⏱️ 6 min read</span>
+              <span>👁️ 31.7k views</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div style="text-align:center;margin-top:3rem">
+        <a href="blog.html" class="btn btn-outline btn-lg magnetic" id="view-all-blogs">Read All Articles →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ FAQ ══ -->
+  <section class="section faq-section" id="faq" aria-label="Frequently asked questions">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Got Questions?</div>
+        <h2 class="section-title">Frequently Asked <span class="highlight">Questions</span></h2>
+        <p class="section-subtitle">Find quick answers to common questions about shopping with Stackly</p>
+      </div>
+
+      <div class="faq-grid">
+        <div>
+          <div class="accordion-item reveal">
+            <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+              <span>How fast is delivery? Is same-day delivery available?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </div>
+            <div class="accordion-body" role="region">
+              <div class="accordion-content">We offer same-day delivery in 50+ cities for orders placed before 2 PM. Standard delivery takes 1–3 business days. Express delivery (2–4 hours) is available in select metropolitan areas. All shipments include real-time tracking.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal delay-1">
+            <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+              <span>Are all products genuine with original warranty?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </div>
+            <div class="accordion-body" role="region">
+              <div class="accordion-content">Absolutely! Every product sold on Stackly is 100% genuine and comes with the official manufacturer's warranty. We are authorized dealers for 200+ brands including Apple, Samsung, Sony, Dell, Bose, and many more.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal delay-2">
+            <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+              <span>What EMI options are available?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </div>
+            <div class="accordion-body" role="region">
+              <div class="accordion-content">We offer No-Cost EMI for 3, 6, 12, and 24 months on orders above ₹5,000. Compatible with 25+ banks including HDFC, SBI, ICICI, Axis, and major credit cards. Bajaj Finance and ZestMoney are also available.</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="accordion-item reveal">
+            <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+              <span>What is the return and refund policy?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </div>
+            <div class="accordion-body" role="region">
+              <div class="accordion-content">We offer a 10-day hassle-free return policy. If you're not satisfied, simply request a return through your dashboard. Refunds are processed within 3–5 business days to your original payment method. No questions asked.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal delay-1">
+            <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+              <span>How can I track my order?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </div>
+            <div class="accordion-body" role="region">
+              <div class="accordion-content">Once your order is shipped, you'll receive an SMS and email with a tracking link. You can also track your order in real-time from the "My Orders" section in your dashboard. Our support team is available 24/7 for any updates.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item reveal delay-2">
+            <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+              <span>Is my payment information secure?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </div>
+            <div class="accordion-body" role="region">
+              <div class="accordion-content">Yes! We use industry-leading 256-bit SSL encryption and are fully PCI-DSS compliant. We accept UPI, Net Banking, Credit/Debit Cards, Wallets, and COD. We never store your card details on our servers.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ NEWSLETTER ══ -->
+  <section class="section newsletter-section" id="newsletter" aria-label="Newsletter subscription">
+    <div class="container">
+      <div class="newsletter-content reveal-scale">
+        <div style="font-size:3rem;margin-bottom:1rem" aria-hidden="true">📬</div>
+        <h2 class="newsletter-title">Never Miss a <span class="text-gradient">Deal</span></h2>
+        <p class="newsletter-sub">Subscribe to our newsletter and get exclusive early access to flash sales, new product launches, and special member-only discounts.</p>
+
+        <form class="newsletter-form" onsubmit="handleNewsletter(event)" id="newsletter-form" novalidate aria-label="Newsletter signup form">
+          <input type="email" id="newsletter-email" class="newsletter-input" placeholder="Enter your email address..." required aria-label="Email address for newsletter" autocomplete="email" />
+          <button type="submit" class="btn btn-primary magnetic" id="newsletter-submit" aria-label="Subscribe to newsletter">Subscribe 🚀</button>
+        </form>
+
+        <div class="newsletter-perks">
+          <div class="newsletter-perk"><span class="newsletter-perk-icon">✓</span> No spam ever</div>
+          <div class="newsletter-perk"><span class="newsletter-perk-icon">✓</span> Unsubscribe anytime</div>
+          <div class="newsletter-perk"><span class="newsletter-perk-icon">✓</span> Exclusive deals only</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ CTA ══ -->
+  <section class="section cta-section" id="cta" aria-label="Call to action">
+    <div class="container">
+      <div class="cta-content reveal-scale">
+        <h2 class="cta-title">Ready to Upgrade Your Tech? 🚀</h2>
+        <p class="cta-sub">Join 2 million+ satisfied customers who shop smart with Stackly Electronics.</p>
+        <div class="cta-buttons">
+          <a href="create-account.html" class="btn btn-secondary btn-xl magnetic" id="cta-create-account" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.4)">Create Free Account</a>
+          <a href="404.html" class="btn btn-xl magnetic" id="cta-explore" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.5);color:white">Explore Products →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ FOOTER ══ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__main">
+        <div class="footer__grid">
+          <!-- Brand -->
+          <div class="footer__brand">
+            <a href="index.html" class="logo" aria-label="Stackly Electronics home">
+              <div class="logo__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <span class="logo__text">STACK<span>LY</span></span>
+                <span class="logo__tagline">Electronics</span>
+              </div>
+            </a>
+            <p class="footer__desc">India's most trusted premium electronics store. We bring you the best in tech with genuine products, amazing prices, and world-class service.</p>
+            <div class="footer-socials" aria-label="Social media links">
+              <a href="404.html" class="social-btn" aria-label="Facebook">f</a>
+              <a href="404.html" class="social-btn" aria-label="Twitter/X">𝕏</a>
+              <a href="404.html" class="social-btn" aria-label="Instagram">📸</a>
+              <a href="404.html" class="social-btn" aria-label="LinkedIn">in</a>
+              <a href="404.html" class="social-btn" aria-label="YouTube">▶</a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="footer__col-title">Quick Links</h3>
+            <nav class="footer__links" aria-label="Footer quick links">
+              <a href="index.html" class="footer__link">Home</a>
+              <a href="about.html" class="footer__link">About Us</a>
+              <a href="services.html" class="footer__link">Services</a>
+              <a href="blog.html" class="footer__link">Blog</a>
+              <a href="contact.html" class="footer__link">Contact</a>
+              <a href="404.html" class="footer__link">Privacy Policy</a>
+            </nav>
+          </div>
+
+          <!-- Categories -->
+          <div>
+            <h3 class="footer__col-title">Categories</h3>
+            <nav class="footer__links" aria-label="Product categories">
+              <a href="404.html" class="footer__link">Laptops & Computers</a>
+              <a href="404.html" class="footer__link">Smartphones</a>
+              <a href="404.html" class="footer__link">Audio & Headphones</a>
+              <a href="404.html" class="footer__link">Wearables</a>
+              <a href="404.html" class="footer__link">Gaming</a>
+              <a href="404.html" class="footer__link">Smart Home</a>
+            </nav>
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <h3 class="footer__col-title">Contact Us</h3>
+            <div class="footer__links">
+              <div class="footer__link" style="cursor:default;transform:none">
+                <span>📍</span> 42, Tech Hub, Koramangala, Bangalore - 560034
+              </div>
+              <a href="tel:+918001234567" class="footer__link">
+                <span>📞</span> +91 800 123 4567
+              </a>
+              <a href="mailto:support@stackly.in" class="footer__link">
+                <span>✉️</span> support@stackly.in
+              </a>
+              <div class="footer__link" style="cursor:default;transform:none">
+                <span>🕐</span> 24/7 Customer Support
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2025 Stackly Electronics Pvt. Ltd. All rights reserved.</p>
+        <nav class="footer__bottom-links" aria-label="Legal links">
+          <a href="404.html" class="footer__bottom-link">Privacy Policy</a>
+          <a href="404.html" class="footer__bottom-link">Terms of Service</a>
+          <a href="404.html" class="footer__bottom-link">Cookie Policy</a>
+          <a href="404.html" class="footer__bottom-link">Sitemap</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" aria-label="Back to top" id="back-to-top">↑</button>
+
+  <!-- JavaScript -->
+  <script src="js/core.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    // Newsletter handler
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email');
+      if (!email.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        email.style.borderColor = '#EF4444';
+        showToast('Please enter a valid email address.', 'error');
+        return;
+      }
+      email.style.borderColor = '#10B981';
+      showToast('🎉 You\'re subscribed! Welcome to Stackly Insiders!', 'success', 4000);
+      email.value = '';
+      setTimeout(() => { email.style.borderColor = ''; }, 2000);
+    }
+
+    // Generate hero particles
+    (function() {
+      const container = document.getElementById('heroParticles');
+      if (!container) return;
+      for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.cssText = `
+          left: ${Math.random() * 100}%;
+          animation-duration: ${4 + Math.random() * 8}s;
+          animation-delay: ${Math.random() * 6}s;
+          width: ${2 + Math.random() * 3}px;
+          height: ${2 + Math.random() * 3}px;
+          background: hsl(${210 + Math.random() * 60}, 100%, 70%);
+        `;
+        container.appendChild(p);
+      }
+    })();
+  </script>
+</body>
+</html>

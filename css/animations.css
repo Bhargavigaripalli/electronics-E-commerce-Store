@@ -1,0 +1,401 @@
+/* =====================================================
+   STACKLY ELECTRONICS — ANIMATIONS
+   ===================================================== */
+
+/* ── KEYFRAMES ── */
+
+/* Gradient Background Shift */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Pulse Glow */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* Float */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-15px) rotate(1deg); }
+  66% { transform: translateY(-8px) rotate(-1deg); }
+}
+
+/* Blob Morph */
+@keyframes blobMorph {
+  0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+/* Rotate */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Typing Cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Marquee Scroll */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Wave */
+@keyframes wave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Counter Count Up (handled via JS) */
+@keyframes countUp { from { opacity: 0; } to { opacity: 1; } }
+
+/* Tilt */
+@keyframes tiltLeft {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* Shimmer */
+@keyframes shimmerSlide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Scale Pop */
+@keyframes scalePop {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* Slide variants */
+@keyframes slideInLeft {
+  from { transform: translateX(-60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideInRight {
+  from { transform: translateX(60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideInUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideInDown {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeInScale {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes zoomIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Neon Flicker */
+@keyframes neonFlicker {
+  0%, 100% { opacity: 1; text-shadow: 0 0 10px var(--cyan-400), 0 0 20px var(--cyan-400); }
+  50% { opacity: 0.85; text-shadow: 0 0 5px var(--cyan-400); }
+}
+
+/* Gradient Text Flow */
+@keyframes gradientFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Bounce In */
+@keyframes bounceIn {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  80% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+/* Particle Float */
+@keyframes particleFloat {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+}
+
+/* Progress Fill */
+@keyframes progressFill {
+  from { width: 0; }
+}
+
+/* Draw Line */
+@keyframes drawLine {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* ── SCROLL REVEAL CLASSES ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-left.revealed { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-right.revealed { opacity: 1; transform: translateX(0); }
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.reveal-scale.revealed { opacity: 1; transform: scale(1); }
+
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.reveal-fade.revealed { opacity: 1; }
+
+/* Stagger delays */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+.delay-6 { transition-delay: 0.6s; }
+
+/* ── HERO ANIMATIONS ── */
+.hero-animated-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-animated-bg .orb-1 {
+  position: absolute;
+  width: 600px; height: 600px;
+  top: -200px; right: -100px;
+  background: radial-gradient(circle, rgba(30,144,255,0.15) 0%, transparent 70%);
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+.hero-animated-bg .orb-2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  bottom: -100px; left: 10%;
+  background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+  animation: pulseGlow 5s ease-in-out infinite 1s;
+}
+.hero-animated-bg .orb-3 {
+  position: absolute;
+  width: 300px; height: 300px;
+  top: 30%; left: 30%;
+  background: radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%);
+  animation: pulseGlow 6s ease-in-out infinite 2s;
+}
+
+/* Floating gadget icons */
+.floating-gadget {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xl);
+  background: var(--glass-bg);
+  border: var(--border-glass);
+  backdrop-filter: var(--glass-blur-sm);
+  font-size: 2rem;
+  animation: float 4s ease-in-out infinite;
+  box-shadow: var(--shadow-card);
+}
+
+/* Gradient animated bg */
+.animated-gradient-bg {
+  background: linear-gradient(-45deg, var(--navy-900), #0d1a35, #0d1228, var(--navy-900));
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* Typing cursor */
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: var(--cyan-400);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+/* Marquee container */
+.marquee-container {
+  overflow: hidden;
+  position: relative;
+}
+.marquee-track {
+  display: flex;
+  gap: var(--space-4);
+  animation: marquee 20s linear infinite;
+  width: max-content;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Progress bar animation */
+.progress-fill.animated {
+  animation: progressFill 1.5s ease forwards;
+}
+
+/* Blob */
+.blob {
+  animation: blobMorph 8s ease-in-out infinite;
+}
+
+/* Neon text */
+.neon-text {
+  animation: neonFlicker 3s ease-in-out infinite;
+  color: var(--cyan-400);
+}
+
+/* Gradient flow text */
+.gradient-flow {
+  background: linear-gradient(90deg, var(--cyan-400), var(--blue-300), var(--purple-400), var(--cyan-400));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientFlow 4s linear infinite;
+}
+
+/* Spin slow */
+.spin-slow { animation: spinSlow 20s linear infinite; }
+.spin-medium { animation: spinSlow 10s linear infinite; }
+.spin-reverse { animation: spinSlow 15s linear infinite reverse; }
+
+/* Scale pop on hover */
+.hover-scale {
+  transition: transform var(--transition-bounce);
+}
+.hover-scale:hover { transform: scale(1.05); }
+
+/* Magnetic hover (handled via JS) */
+.magnetic { transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+/* Tilt card (handled via JS) */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+/* Glow pulse */
+.glow-pulse-blue {
+  animation: pulseGlow 2s ease-in-out infinite;
+  box-shadow: var(--shadow-glow-blue);
+}
+.glow-pulse-purple { 
+  animation: pulseGlow 2s ease-in-out infinite;
+  box-shadow: var(--shadow-glow-purple);
+}
+
+/* Particle canvas */
+#particleCanvas {
+  position: absolute;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* SVG Wave */
+.wave-container {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+.wave-container svg { width: 100%; height: auto; }
+.wave-animated path {
+  animation: wave 12s linear infinite;
+}
+
+/* Dashboard Sidebar Animation */
+.sidebar-item {
+  transition: all var(--transition-base);
+  transform: translateX(0);
+}
+.sidebar-item:hover { transform: translateX(4px); }
+
+/* Number counter */
+.counter-value {
+  display: inline-block;
+}
+
+/* Loading dots */
+@keyframes loadingDot {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+.loading-dots span {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--blue-400);
+  animation: loadingDot 1.4s infinite ease-in-out both;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.16s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.32s; }
+
+/* Notification Badge */
+@keyframes notifPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.notif-badge { animation: notifPulse 2s ease-in-out infinite; }
+
+/* Page Transition */
+.page-transition {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Success Check */
+@keyframes checkDraw {
+  0% { stroke-dashoffset: 50; }
+  100% { stroke-dashoffset: 0; }
+}
+.check-path {
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: checkDraw 0.6s ease forwards 0.3s;
+}
