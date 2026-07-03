@@ -79,6 +79,8 @@
       overflow: hidden;
       position: relative;
       transition: all var(--transition-slow);
+      display: flex;
+      flex-direction: column;
     }
     .flash-deal:hover {
       transform: translateY(-6px);
@@ -86,38 +88,89 @@
       border-color: rgba(249,115,22,0.3);
     }
     .flash-deal__image {
-      height: 200px;
+      height: 185px;
       overflow: hidden;
       background: var(--navy-800);
       position: relative;
+      flex-shrink: 0;
     }
     .flash-deal__image img {
       width: 100%; height: 100%;
       object-fit: cover;
+      object-position: center;
       transition: transform var(--transition-slow);
     }
     .flash-deal:hover .flash-deal__image img { transform: scale(1.08); }
     .flash-deal__discount {
       position: absolute;
-      top: 1rem; right: 1rem;
-      width: 56px; height: 56px;
+      top: 0.75rem; right: 0.75rem;
+      width: 52px; height: 52px;
       background: var(--grad-orange-pink);
       border-radius: 50%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: 900;
       color: var(--white);
       line-height: 1.1;
-      box-shadow: 0 8px 20px rgba(249,115,22,0.4);
+      box-shadow: 0 6px 18px rgba(249,115,22,0.45);
+      z-index: 2;
     }
-    .flash-deal__body { padding: 1.25rem; }
-    .flash-deal__name { font-size: var(--text-md); font-weight: 700; margin-bottom: 0.5rem; }
-    .flash-deal__prices { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
-    .flash-deal__progress-label { display: flex; justify-content: space-between; font-size: var(--text-xs); color: var(--white-50); margin-bottom: 0.375rem; }
+    .flash-deal__body {
+      padding: 1rem 1rem 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .flash-deal__name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .flash-deal__prices {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .flash-deal__prices .price-current { font-size: 1.05rem; font-weight: 800; color: #fff; }
+    .flash-deal__prices .price-original { font-size: 0.8rem; color: var(--white-40); text-decoration: line-through; }
+    .flash-deal__prices .price-badge { font-size: 0.7rem; font-weight: 700; color: #10B981; background: rgba(16,185,129,0.15); padding: 0.1rem 0.4rem; border-radius: 4px; }
+    .flash-deal__progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--white-50);
+      margin-bottom: 0.35rem;
+      margin-top: auto;
+    }
     .flash-deal__progress-label span:last-child { color: var(--orange-400); font-weight: 700; }
+    .flash-deal .btn-buy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.65rem 1rem;
+      margin-top: 0.75rem;
+      background: var(--grad-orange-pink);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-lg);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      letter-spacing: 0.02em;
+    }
+    .flash-deal .btn-buy:hover { opacity: 0.88; transform: translateY(-1px); }
 
     /* Service card for why-choose */
     .service-feature {
@@ -229,6 +282,11 @@
     .live-deal-dot { width: 6px; height: 6px; background: var(--orange-400); border-radius: 50%; flex-shrink: 0; }
 
 
+
+    /* Fix hero overlap with deals bar + navbar */
+    .hero {
+      padding-top: calc(var(--nav-height) + 40px);
+    }
 
     /* Hero visual grid */
     .hero-products-grid {
@@ -789,7 +847,7 @@
             </div>
             <div class="flash-deal__progress-label"><span>Sold: 89%</span><span>⚡ 27 left!</span></div>
             <div class="progress-bar"><div class="progress-fill" style="width:89%;background:linear-gradient(90deg,var(--orange-500),#EC4899)"></div></div>
-            <button class="btn btn-orange w-full mt-4" style="width:100%;justify-content:center;margin-top:1rem" onclick="location.href='404.html'" aria-label="Buy gaming laptop now">Buy Now ⚡</button>
+            <button class="btn-buy" onclick="location.href='404.html'" aria-label="Buy gaming laptop now">Buy Now ⚡</button>
           </div>
         </div>
 
@@ -809,7 +867,7 @@
             </div>
             <div class="flash-deal__progress-label"><span>Sold: 72%</span><span>⚡ 54 left!</span></div>
             <div class="progress-bar"><div class="progress-fill" style="width:72%;background:linear-gradient(90deg,var(--orange-500),#EC4899)"></div></div>
-            <button class="btn btn-orange w-full mt-4" style="width:100%;justify-content:center;margin-top:1rem" onclick="location.href='404.html'" aria-label="Buy smartphone now">Buy Now ⚡</button>
+            <button class="btn-buy" onclick="location.href='404.html'" aria-label="Buy smartphone now">Buy Now ⚡</button>
           </div>
         </div>
 
@@ -829,7 +887,7 @@
             </div>
             <div class="flash-deal__progress-label"><span>Sold: 95%</span><span>⚡ 8 left!</span></div>
             <div class="progress-bar"><div class="progress-fill" style="width:95%;background:linear-gradient(90deg,#EF4444,var(--orange-500))"></div></div>
-            <button class="btn btn-orange w-full mt-4" style="width:100%;justify-content:center;margin-top:1rem" onclick="location.href='404.html'" aria-label="Buy headphones now">Buy Now ⚡</button>
+            <button class="btn-buy" onclick="location.href='404.html'" aria-label="Buy headphones now">Buy Now ⚡</button>
           </div>
         </div>
 
@@ -849,7 +907,7 @@
             </div>
             <div class="flash-deal__progress-label"><span>Sold: 63%</span><span>⚡ 78 left!</span></div>
             <div class="progress-bar"><div class="progress-fill" style="width:63%;background:linear-gradient(90deg,var(--orange-500),#EC4899)"></div></div>
-            <button class="btn btn-orange w-full mt-4" style="width:100%;justify-content:center;margin-top:1rem" onclick="location.href='404.html'" aria-label="Buy smartwatch now">Buy Now ⚡</button>
+            <button class="btn-buy" onclick="location.href='404.html'" aria-label="Buy smartwatch now">Buy Now ⚡</button>
           </div>
         </div>
       </div>
@@ -1129,10 +1187,11 @@
         <h2 class="newsletter-title">Never Miss a <span class="text-gradient">Deal</span></h2>
         <p class="newsletter-sub">Subscribe to our newsletter and get exclusive early access to flash sales, new product launches, and special member-only discounts.</p>
 
-        <form class="newsletter-form" onsubmit="handleNewsletter(event)" id="newsletter-form" novalidate aria-label="Newsletter signup form">
+        <form class="newsletter-form" onsubmit="handleNewsletter(event)" id="newsletter-form" aria-label="Newsletter signup form">
           <input type="email" id="newsletter-email" class="newsletter-input" placeholder="Enter your email address..." required aria-label="Email address for newsletter" autocomplete="email" />
           <button type="submit" class="btn btn-primary magnetic" id="newsletter-submit" aria-label="Subscribe to newsletter">Subscribe 🚀</button>
         </form>
+        <div id="newsletter-email-error" style="color:#EF4444;font-size:0.82rem;margin-top:0.5rem;display:none;" role="alert" aria-live="polite">⚠ Please enter a valid email address (e.g. you@example.com)</div>
 
         <div class="newsletter-perks">
           <div class="newsletter-perk"><span class="newsletter-perk-icon">✓</span> No spam ever</div>
@@ -1256,12 +1315,19 @@
     function handleNewsletter(e) {
       e.preventDefault();
       const email = document.getElementById('newsletter-email');
-      if (!email.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+      const errDiv = document.getElementById('newsletter-email-error');
+      const emailVal = email.value.trim();
+      const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+      if (!emailVal || !isValid) {
         email.style.borderColor = '#EF4444';
+        if (errDiv) errDiv.style.display = 'block';
         showToast('Please enter a valid email address.', 'error');
         return;
       }
+      // Valid
       email.style.borderColor = '#10B981';
+      if (errDiv) errDiv.style.display = 'none';
       showToast('🎉 You\'re subscribed! Welcome to Stackly Insiders!', 'success', 4000);
       email.value = '';
       setTimeout(() => { email.style.borderColor = ''; }, 2000);

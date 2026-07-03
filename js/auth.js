@@ -345,18 +345,12 @@
     });
   };
 
-  // ── FORGOT PASSWORD ──
   const initForgotPassword = () => {
     const forgotLink = document.getElementById('forgot-link');
     if (!forgotLink) return;
     forgotLink.addEventListener('click', (e) => {
       e.preventDefault();
-      const email = $('#login-email')?.value;
-      if (!email || validators.email(email)) {
-        if (window.showToast) showToast('Please enter your email address first.', 'info');
-        return;
-      }
-      if (window.showToast) showToast(`📧 Password reset link sent to ${email}`, 'success', 4000);
+      window.location.href = '404.html';
     });
   };
 
