@@ -13,53 +13,11 @@
   <link rel="stylesheet" href="css/auth.css" />
   <link rel="stylesheet" href="css/responsive.css" />
   <style>
-    .auth-container { max-width: 540px; }
-    .auth-page { padding-top: calc(var(--nav-height) + 2rem); }
   </style>
 </head>
 <body>
 
-  <!-- Navbar -->
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
-    <div class="container">
-      <div class="navbar__inner">
-        <a href="index.html" class="logo" aria-label="Stackly Electronics Home">
-          <div class="logo__icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="white" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div>
-            <span class="logo__text">STACK<span>LY</span></span>
-            <span class="logo__tagline">Electronics</span>
-          </div>
-        </a>
-        <div class="nav-links">
-          <a href="index.html" class="nav-link">Home</a>
-          <a href="about.html" class="nav-link">About</a>
-          <a href="services.html" class="nav-link">Services</a>
-          <a href="blog.html" class="nav-link">Blog</a>
-          <a href="contact.html" class="nav-link">Contact</a>
-        </div>
-        <div class="nav-actions">
-          <a href="create-account.html" class="btn btn-primary btn-sm" aria-current="page">Get Started</a>
-          <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
-          <button class="hamburger" aria-label="Toggle menu" id="hamburger-btn"><span></span><span></span><span></span></button>
-        </div>
-      </div>
-    </div>
-    <nav class="mobile-nav" aria-label="Mobile navigation">
-      <a href="index.html" class="nav-link">🏠 Home</a>
-      <a href="about.html" class="nav-link">ℹ️ About</a>
-      <a href="services.html" class="nav-link">⚙️ Services</a>
-      <a href="blog.html" class="nav-link">📰 Blog</a>
-      <a href="contact.html" class="nav-link">📞 Contact</a>
-      <div class="mobile-nav-actions">
-        <a href="create-account.html" class="btn btn-primary">Get Started</a>
-        <a href="login.html" class="btn btn-secondary">Login</a>
-      </div>
-    </nav>
-  </nav>
+
 
   <!-- Animated Background -->
   <div class="auth-bg" aria-hidden="true">
@@ -224,14 +182,7 @@
               <div id="confirm-pw-error" class="field-error hidden" role="alert" aria-live="polite"></div>
             </div>
 
-            <!-- Terms -->
-            <div class="form-group">
-              <label class="auth-checkbox" for="reg-terms">
-                <input type="checkbox" id="reg-terms" name="terms" aria-required="true" aria-describedby="terms-error" />
-                <span>I agree to the <a href="404.html">Terms & Conditions</a> and <a href="404.html">Privacy Policy</a></span>
-              </label>
-              <div id="terms-error" class="field-error" role="alert" aria-live="polite" style="display:none"></div>
-            </div>
+
 
             <!-- Submit -->
             <button type="submit" class="auth-submit magnetic" id="register-submit" aria-label="Create account">

@@ -18,9 +18,8 @@
 /* ── 1024px ── */
 @media (max-width: 1024px) {
   :root { --nav-height: 70px; }
-
-  .hamburger { display: flex; }
-  .nav-links, .nav-actions { display: none; }
+  .hamburger { display: flex !important; }
+  .nav-links, .nav-actions > *:not(.hamburger) { display: none !important; }
 
   .footer__grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .footer__brand { grid-column: span 2; }
@@ -73,7 +72,6 @@
 /* ── 480px ── */
 @media (max-width: 480px) {
   :root { --nav-height: 60px; }
-
   .logo__text { font-size: 1.1rem; }
   .logo__icon { width: 32px; height: 32px; }
 

@@ -112,36 +112,36 @@
         <div class="sidebar-logo-text">STACK<span>LY</span></div>
       </a>
 
-      <nav class="sidebar-menu">
-        <a href="admin-dashboard.html" class="sidebar-menu-item active">
+      <nav class="sidebar-menu" id="adminSidebarMenu">
+        <a href="#" class="sidebar-menu-item active" data-tab="tab-dashboard">
           <span class="sidebar-menu-item-icon">📊</span>
           <span>Dashboard</span>
         </a>
-        <a href="404.html" class="sidebar-menu-item">
+        <a href="#" class="sidebar-menu-item" data-tab="tab-products">
           <span class="sidebar-menu-item-icon">📦</span>
           <span>Products</span>
         </a>
-        <a href="404.html" class="sidebar-menu-item">
+        <a href="#" class="sidebar-menu-item" data-tab="tab-orders">
           <span class="sidebar-menu-item-icon">🛒</span>
           <span>Orders</span>
         </a>
-        <a href="404.html" class="sidebar-menu-item">
+        <a href="#" class="sidebar-menu-item" data-tab="tab-customers">
           <span class="sidebar-menu-item-icon">👥</span>
           <span>Customers</span>
         </a>
-        <a href="404.html" class="sidebar-menu-item">
+        <a href="#" class="sidebar-menu-item" data-tab="tab-categories">
           <span class="sidebar-menu-item-icon">🏷️</span>
           <span>Categories</span>
         </a>
-        <a href="404.html" class="sidebar-menu-item">
+        <a href="#" class="sidebar-menu-item" data-tab="tab-analytics">
           <span class="sidebar-menu-item-icon">📈</span>
           <span>Analytics</span>
         </a>
-        <a href="404.html" class="sidebar-menu-item">
+        <a href="#" class="sidebar-menu-item" data-tab="tab-inventory">
           <span class="sidebar-menu-item-icon">📋</span>
           <span>Inventory</span>
         </a>
-        <a href="404.html" class="sidebar-menu-item">
+        <a href="#" class="sidebar-menu-item" data-tab="tab-settings">
           <span class="sidebar-menu-item-icon">⚙️</span>
           <span>Settings</span>
         </a>
@@ -181,6 +181,7 @@
       </header>
 
       <!-- KPI Grid Row -->
+      <div id="tab-dashboard" class="dashboard-tab-content" style="display:block;">
       <section class="kpi-row" aria-label="Key Performance Indicators">
         <!-- Card 1 -->
         <div class="kpi-card">
@@ -399,6 +400,50 @@
         </div>
       </div>
 
+      </div> <!-- end tab-dashboard -->
+
+      <!-- Other Tabs Placeholders -->
+      <div id="tab-products" class="dashboard-tab-content" style="display:none; padding:2rem;">
+        <h2>Products Management</h2>
+        <p style="color:var(--white-70);margin:1rem 0;">Manage your inventory products here.</p>
+        <button class="btn btn-primary" onclick="location.href='404.html'">Add New Product</button>
+      </div>
+      
+      <div id="tab-orders" class="dashboard-tab-content" style="display:none; padding:2rem;">
+        <h2>Recent Orders</h2>
+        <p style="color:var(--white-70);margin:1rem 0;">View and process customer orders.</p>
+        <button class="btn btn-secondary" onclick="location.href='404.html'">Export Orders</button>
+      </div>
+
+      <div id="tab-customers" class="dashboard-tab-content" style="display:none; padding:2rem;">
+        <h2>Customers List</h2>
+        <p style="color:var(--white-70);margin:1rem 0;">Manage user accounts and details.</p>
+        <button class="btn btn-outline" onclick="location.href='404.html'">View Users</button>
+      </div>
+
+      <div id="tab-categories" class="dashboard-tab-content" style="display:none; padding:2rem;">
+        <h2>Categories</h2>
+        <p style="color:var(--white-70);margin:1rem 0;">Edit store categories.</p>
+        <button class="btn btn-primary" onclick="location.href='404.html'">Add Category</button>
+      </div>
+
+      <div id="tab-analytics" class="dashboard-tab-content" style="display:none; padding:2rem;">
+        <h2>Detailed Analytics</h2>
+        <p style="color:var(--white-70);margin:1rem 0;">Deep dive into sales metrics.</p>
+        <button class="btn btn-secondary" onclick="location.href='404.html'">Generate Report</button>
+      </div>
+
+      <div id="tab-inventory" class="dashboard-tab-content" style="display:none; padding:2rem;">
+        <h2>Inventory Stocks</h2>
+        <p style="color:var(--white-70);margin:1rem 0;">Track stock levels and alerts.</p>
+        <button class="btn btn-outline" onclick="location.href='404.html'">Update Stock</button>
+      </div>
+
+      <div id="tab-settings" class="dashboard-tab-content" style="display:none; padding:2rem;">
+        <h2>Store Settings</h2>
+        <p style="color:var(--white-70);margin:1rem 0;">Configure your store preferences.</p>
+        <button class="btn btn-primary" onclick="location.href='404.html'">Save Settings</button>
+      </div>
     </main>
 
   </div>
@@ -428,6 +473,40 @@
       });
       return o;
     }
+
+    // Tab Switching Logic
+    const menuItems = document.querySelectorAll('#adminSidebarMenu .sidebar-menu-item');
+    const tabs = document.querySelectorAll('.dashboard-tab-content');
+    const dashboardTitle = document.querySelector('.dashboard-title-wrap h1');
+    const dashboardDesc = document.querySelector('.dashboard-title-wrap p');
+
+    menuItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        // Remove active class from all
+        menuItems.forEach(i => i.classList.remove('active'));
+        tabs.forEach(t => t.style.display = 'none');
+        
+        // Add active to clicked
+        item.classList.add('active');
+        const targetId = item.getAttribute('data-tab');
+        const targetTab = document.getElementById(targetId);
+        if(targetTab) targetTab.style.display = 'block';
+
+        // Update Header Text
+        const titleText = item.querySelector('span:last-child').textContent;
+        if(dashboardTitle) dashboardTitle.textContent = 'Admin ' + titleText;
+        if(dashboardDesc) dashboardDesc.textContent = 'Managing your ' + titleText.toLowerCase() + ' efficiently.';
+        
+        // Close sidebar on mobile
+        if(window.innerWidth <= 1024) {
+          sidebar.classList.remove('mobile-open');
+          const overlay = document.querySelector('.dash-mobile-overlay');
+          if(overlay) overlay.classList.remove('open');
+        }
+      });
+    });
   </script>
 </body>
 </html>

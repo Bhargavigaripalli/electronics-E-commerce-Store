@@ -137,32 +137,32 @@
         <div class="sidebar-logo-text">STACK<span>LY</span></div>
       </a>
 
-      <nav class="sidebar-menu">
-        <a href="user-dashboard.html" class="sidebar-menu-item active">
+      <nav class="sidebar-menu" id="userSidebarMenu">
+        <a href="#" class="sidebar-menu-item active" data-tab="tab-dashboard">
           <span class="sidebar-menu-item-icon">🏠</span>
           <span>Dashboard</span>
         </a>
-        <a href="404.html" class="sidebar-menu-item">
+        <a href="#" class="sidebar-menu-item" data-tab="tab-orders">
           <span class="sidebar-menu-item-icon">🛍️</span>
           <span>My Orders</span>
         </a>
-        <a href="404.html" class="sidebar-menu-item">
+        <a href="#" class="sidebar-menu-item" data-tab="tab-wishlist">
           <span class="sidebar-menu-item-icon">❤️</span>
           <span>Wishlist</span>
         </a>
-        <a href="404.html" class="sidebar-menu-item">
+        <a href="#" class="sidebar-menu-item" data-tab="tab-cart">
           <span class="sidebar-menu-item-icon">🛒</span>
           <span>Cart</span>
         </a>
-        <a href="404.html" class="sidebar-menu-item">
+        <a href="#" class="sidebar-menu-item" data-tab="tab-coupons">
           <span class="sidebar-menu-item-icon">🏷️</span>
           <span>Coupons</span>
         </a>
-        <a href="404.html" class="sidebar-menu-item">
+        <a href="#" class="sidebar-menu-item" data-tab="tab-profile">
           <span class="sidebar-menu-item-icon">👤</span>
           <span>Profile</span>
         </a>
-        <a href="404.html" class="sidebar-menu-item">
+        <a href="#" class="sidebar-menu-item" data-tab="tab-settings">
           <span class="sidebar-menu-item-icon">⚙️</span>
           <span>Settings</span>
         </a>
@@ -201,6 +201,7 @@
         </div>
       </header>
 
+      <div id="tab-dashboard" class="dashboard-tab-content" style="display:block;">
       <!-- Profile Summary Card -->
       <section class="user-profile-summary-card" aria-label="User Profile Summary">
         <div class="user-profile-avatar-big">BG</div>
@@ -358,7 +359,44 @@
           </div>
         </div>
       </div>
+      </div> <!-- end tab-dashboard -->
 
+      <!-- Other Tabs Placeholders -->
+      <div id="tab-orders" class="dashboard-tab-content" style="display:none; padding:2rem;">
+        <h2>My Orders</h2>
+        <p style="color:var(--white-70);margin:1rem 0;">Track your orders and past purchases.</p>
+        <button class="btn btn-primary" onclick="location.href='404.html'">Track Order</button>
+      </div>
+      
+      <div id="tab-wishlist" class="dashboard-tab-content" style="display:none; padding:2rem;">
+        <h2>Wishlist</h2>
+        <p style="color:var(--white-70);margin:1rem 0;">Products you've saved for later.</p>
+        <button class="btn btn-secondary" onclick="location.href='404.html'">View Items</button>
+      </div>
+
+      <div id="tab-cart" class="dashboard-tab-content" style="display:none; padding:2rem;">
+        <h2>Shopping Cart</h2>
+        <p style="color:var(--white-70);margin:1rem 0;">Ready to checkout?</p>
+        <button class="btn btn-primary" onclick="location.href='404.html'">Proceed to Checkout</button>
+      </div>
+
+      <div id="tab-coupons" class="dashboard-tab-content" style="display:none; padding:2rem;">
+        <h2>My Coupons</h2>
+        <p style="color:var(--white-70);margin:1rem 0;">Exclusive discounts for you.</p>
+        <button class="btn btn-outline" onclick="location.href='404.html'">Apply Code</button>
+      </div>
+
+      <div id="tab-profile" class="dashboard-tab-content" style="display:none; padding:2rem;">
+        <h2>Profile Details</h2>
+        <p style="color:var(--white-70);margin:1rem 0;">Update your personal info and addresses.</p>
+        <button class="btn btn-secondary" onclick="location.href='404.html'">Edit Profile</button>
+      </div>
+
+      <div id="tab-settings" class="dashboard-tab-content" style="display:none; padding:2rem;">
+        <h2>Account Settings</h2>
+        <p style="color:var(--white-70);margin:1rem 0;">Manage your security and preferences.</p>
+        <button class="btn btn-primary" onclick="location.href='404.html'">Save Changes</button>
+      </div>
     </main>
 
   </div>
@@ -388,6 +426,40 @@
       });
       return o;
     }
+
+    // Tab Switching Logic
+    const menuItems = document.querySelectorAll('#userSidebarMenu .sidebar-menu-item');
+    const tabs = document.querySelectorAll('.dashboard-tab-content');
+    const dashboardTitle = document.querySelector('.dashboard-title-wrap h1');
+    const dashboardDesc = document.querySelector('.dashboard-title-wrap p');
+
+    menuItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        // Remove active class from all
+        menuItems.forEach(i => i.classList.remove('active'));
+        tabs.forEach(t => t.style.display = 'none');
+        
+        // Add active to clicked
+        item.classList.add('active');
+        const targetId = item.getAttribute('data-tab');
+        const targetTab = document.getElementById(targetId);
+        if(targetTab) targetTab.style.display = 'block';
+
+        // Update Header Text
+        const titleText = item.querySelector('span:last-child').textContent;
+        if(dashboardTitle) dashboardTitle.textContent = 'User ' + titleText;
+        if(dashboardDesc) dashboardDesc.textContent = 'Explore your ' + titleText.toLowerCase() + ' with Stackly.';
+        
+        // Close sidebar on mobile
+        if(window.innerWidth <= 1024) {
+          sidebar.classList.remove('mobile-open');
+          const overlay = document.querySelector('.dash-mobile-overlay');
+          if(overlay) overlay.classList.remove('open');
+        }
+      });
+    });
   </script>
 </body>
 </html>
